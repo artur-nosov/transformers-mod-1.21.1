@@ -8,10 +8,10 @@ import net.minecraft.util.Mth;
 
 /**
  * Articulated 3D Omega Primus Gestalt Combiner model faithfully matching the 3-view reference sheet:
- * Purge head (gold 3-prong crown + green visor) & tan/crimson torso + twin back tank treads,
+ * Heroic ~55% leg ratio, Purge head & sleek chest + twin tall back tank treads,
  * Skystrike right arm (tall pylon + blazing Red Energon Blade),
- * Cloudtrap left arm (green shoulder sensor + stealth wing + purple hand),
- * Royal Blue right leg (cyan windshield knee + yellow/red trim),
+ * Cloudtrap left arm (bright green shoulder sensor + stealth wing + purple hand),
+ * Royal Blue right leg (cyan windshield knee + tall yellow stripes + red shin vents),
  * Silver-Grey left leg (olive green knee guard + heavy charcoal foot).
  */
 public class OmegaPrimusModel extends LegacyModelBase {
@@ -27,7 +27,6 @@ public class OmegaPrimusModel extends LegacyModelBase {
     public final LegacyModelRenderer leftLeg;
     public final LegacyModelRenderer leftShin;
 
-    // Tile UV origins in 256x256 material atlas
     private static final int U_DARK = 0,     V_DARK = 0;
     private static final int U_TAN = 64,     V_TAN = 0;
     private static final int U_RED = 128,    V_RED = 0;
@@ -45,74 +44,73 @@ public class OmegaPrimusModel extends LegacyModelBase {
         textureWidth = 256;
         textureHeight = 256;
 
-        // ===== PELVIS / WAIST (y=11 => ground at y=24) =====
-        pelvis = part(U_TAN, V_TAN, 0.0F, 11.0F, 0.0F);
-        pelvis.addBox(-2.0F, -1.5F, -2.5F, 4, 3, 5); // center tan codpiece
+        // ===== PELVIS / WAIST (y=5.5 => legs span 18.5px (~55% of height) to ground at y=24.0) =====
+        pelvis = part(U_TAN, V_TAN, 0.0F, 5.5F, 0.0F);
+        pelvis.addBox(-2.0F, -1.5F, -2.2F, 4, 3, 4); // center tan codpiece
 
         LegacyModelRenderer hipAxle = part(U_DARK, V_DARK, 0.0F, 0.0F, 0.0F);
         hipAxle.addBox(-4.5F, -1.0F, -1.5F, 9, 2, 3);
         pelvis.addChild(hipAxle);
 
         LegacyModelRenderer beltR = part(U_RED, V_RED, -3.5F, -0.5F, 0.0F);
-        beltR.addBox(-1.8F, -1.2F, -2.6F, 3, 2, 5);
+        beltR.addBox(-1.8F, -1.1F, -2.3F, 3, 2, 4);
         pelvis.addChild(beltR);
 
         LegacyModelRenderer beltL = part(U_RED, V_RED, 3.5F, -0.5F, 0.0F);
-        beltL.addBox(-1.2F, -1.2F, -2.6F, 3, 2, 5);
+        beltL.addBox(-1.2F, -1.1F, -2.3F, 3, 2, 4);
         pelvis.addChild(beltL);
 
-        // ===== TORSO & TWIN BACK TANK TREADS =====
+        // ===== SLEEK TORSO & TWIN VERTICAL BACK TANK TREADS =====
         torso = part(U_DARK, V_DARK, 0.0F, -1.0F, 0.0F);
-        torso.addBox(-3.0F, -3.5F, -2.0F, 6, 4, 4); // dark steel abdomen
+        torso.addBox(-2.5F, -3.0F, -1.9F, 5, 3, 4); // sleek waist/abdomen
         pelvis.addChild(torso);
 
-        LegacyModelRenderer upperChestCore = part(U_DARK, V_DARK, 0.0F, -6.5F, 0.0F);
-        upperChestCore.addBox(-6.0F, -3.0F, -2.5F, 12, 6, 5);
+        LegacyModelRenderer upperChestCore = part(U_DARK, V_DARK, 0.0F, -5.5F, 0.0F);
+        upperChestCore.addBox(-6.0F, -2.5F, -2.5F, 12, 5, 5);
         torso.addChild(upperChestCore);
 
-        // Two chunky angled Tan pectoral plates (Purge front chest)
-        LegacyModelRenderer chestPlateR = part(U_TAN, V_TAN, -3.2F, -6.8F, -2.4F);
-        chestPlateR.addBox(-2.5F, -2.2F, -2.2F, 5, 4, 3);
+        // Dual angled Tan pectoral plates (Purge front chest)
+        LegacyModelRenderer chestPlateR = part(U_TAN, V_TAN, -3.2F, -5.8F, -2.3F);
+        chestPlateR.addBox(-2.5F, -2.0F, -2.0F, 5, 4, 3);
         setRotateAngle(chestPlateR, 0.12F, 0.14F, -0.04F);
         torso.addChild(chestPlateR);
 
-        LegacyModelRenderer chestPlateL = part(U_TAN, V_TAN, 3.2F, -6.8F, -2.4F);
-        chestPlateL.addBox(-2.5F, -2.2F, -2.2F, 5, 4, 3);
+        LegacyModelRenderer chestPlateL = part(U_TAN, V_TAN, 3.2F, -5.8F, -2.3F);
+        chestPlateL.addBox(-2.5F, -2.0F, -2.0F, 5, 4, 3);
         setRotateAngle(chestPlateL, 0.12F, -0.14F, 0.04F);
         torso.addChild(chestPlateL);
 
         // Crimson red chest side grilles / vents
-        LegacyModelRenderer chestVentR = part(U_RED, V_RED, -5.2F, -6.5F, -2.8F);
+        LegacyModelRenderer chestVentR = part(U_RED, V_RED, -5.2F, -5.5F, -2.7F);
         chestVentR.addBox(-1.5F, -2.0F, -1.0F, 3, 4, 2);
         torso.addChild(chestVentR);
 
-        LegacyModelRenderer chestVentL = part(U_RED, V_RED, 5.2F, -6.5F, -2.8F);
+        LegacyModelRenderer chestVentL = part(U_RED, V_RED, 5.2F, -5.5F, -2.7F);
         chestVentL.addBox(-1.5F, -2.0F, -1.0F, 3, 4, 2);
         torso.addChild(chestVentL);
 
-        // Collar & back armor housing
-        LegacyModelRenderer collarPlate = part(U_TAN, V_TAN, 0.0F, -9.2F, 0.0F);
-        collarPlate.addBox(-3.5F, -1.0F, -2.2F, 7, 2, 5);
+        // Collar, shoulder connectors & back armor housing
+        LegacyModelRenderer collarPlate = part(U_TAN, V_TAN, 0.0F, -8.2F, 0.0F);
+        collarPlate.addBox(-3.5F, -1.0F, -2.1F, 7, 2, 4);
         torso.addChild(collarPlate);
 
-        LegacyModelRenderer shoulderJointR = part(U_PURPLE, V_PURPLE, -6.2F, -8.5F, 0.0F);
+        LegacyModelRenderer shoulderJointR = part(U_PURPLE, V_PURPLE, -6.2F, -7.2F, 0.0F);
         shoulderJointR.addBox(-1.0F, -1.0F, -1.5F, 2, 2, 3);
         torso.addChild(shoulderJointR);
 
-        LegacyModelRenderer shoulderJointL = part(U_PURPLE, V_PURPLE, 6.2F, -8.5F, 0.0F);
+        LegacyModelRenderer shoulderJointL = part(U_PURPLE, V_PURPLE, 6.2F, -7.2F, 0.0F);
         shoulderJointL.addBox(-1.0F, -1.0F, -1.5F, 2, 2, 3);
         torso.addChild(shoulderJointL);
 
-        LegacyModelRenderer backPack = part(U_TAN, V_TAN, 0.0F, -6.2F, 2.8F);
-        backPack.addBox(-4.5F, -2.8F, -0.8F, 9, 6, 3);
+        LegacyModelRenderer backPack = part(U_TAN, V_TAN, 0.0F, -5.3F, 2.8F);
+        backPack.addBox(-4.5F, -2.5F, -0.8F, 9, 5, 3);
         torso.addChild(backPack);
 
-        // Twin Vertical Back Tank Treads (Purge back treads)
         torso.addChild(buildBackTread(-4.4F));
         torso.addChild(buildBackTread(4.4F));
 
-        // ===== HEAD (Purge Helmet + Silver Face + Green Visor + 3-Prong Gold Crown) =====
-        head = part(U_DARK, V_DARK, 0.0F, -10.2F, 0.0F);
+        // ===== HEAD (Purge Helmet + Silver Face + Glowing Green Visor + 3-Prong Gold Crown) =====
+        head = part(U_DARK, V_DARK, 0.0F, -9.0F, 0.0F);
         head.addBox(-2.2F, -4.0F, -2.2F, 4, 4, 4);
         torso.addChild(head);
 
@@ -128,11 +126,10 @@ public class OmegaPrimusModel extends LegacyModelBase {
         facePlate.addBox(-1.4F, -1.1F, -0.3F, 3, 2, 1);
         head.addChild(facePlate);
 
-        LegacyModelRenderer visor = part(U_GREEN, V_GREEN, 0.0F, -2.7F, -2.4F);
+        LegacyModelRenderer visor = part(U_GREEN, V_GREEN, 0.0F, -2.7F, -2.45F);
         visor.addBox(-1.6F, -0.6F, -0.25F, 3, 1, 1);
         head.addChild(visor);
 
-        // 3-Prong Gold Crest / Crown
         LegacyModelRenderer crownBase = part(U_GOLD, V_GOLD, 0.0F, -3.9F, -2.2F);
         crownBase.addBox(-2.0F, -1.0F, -0.4F, 4, 1, 1);
         head.addChild(crownBase);
@@ -151,9 +148,9 @@ public class OmegaPrimusModel extends LegacyModelBase {
         setRotateAngle(crownHornL, 0.0F, 0.0F, 0.18F);
         head.addChild(crownHornL);
 
-        // ===== RIGHT ARM (Skystrike: Tall Jet Pylon + Blazing Red Energon Blade) =====
-        rightArm = part(U_GREY, V_GREY, -7.8F, -8.0F, 0.0F);
-        rightArm.addBox(-2.2F, -1.5F, -2.2F, 4, 3, 4); // silver shoulder block
+        // ===== RIGHT ARM (Skystrike: Tall Jet Pylon + Mid-Thigh Fist + Blazing Red Energon Blade) =====
+        rightArm = part(U_GREY, V_GREY, -8.0F, -6.8F, 0.0F);
+        rightArm.addBox(-2.2F, -1.5F, -2.2F, 4, 3, 4);
         setRotateAngle(rightArm, 0.0F, 0.0F, 0.08F);
         torso.addChild(rightArm);
 
@@ -161,9 +158,8 @@ public class OmegaPrimusModel extends LegacyModelBase {
         shoulderTrimR.addBox(-0.6F, -0.6F, -2.3F, 4, 1, 5);
         rightArm.addChild(shoulderTrimR);
 
-        // Tall Jet-Fuselage Shoulder Pylon
         LegacyModelRenderer pylonR = part(U_DARK, V_DARK, -1.6F, -1.2F, 0.2F);
-        pylonR.addBox(-1.2F, -8.5F, -1.4F, 2, 9, 3);
+        pylonR.addBox(-1.2F, -9.2F, -1.4F, 2, 10, 3);
         setRotateAngle(pylonR, -0.12F, 0.0F, -0.14F);
         rightArm.addChild(pylonR);
 
@@ -171,28 +167,27 @@ public class OmegaPrimusModel extends LegacyModelBase {
         pylonBaseRed.addBox(-1.3F, -1.2F, -0.3F, 2, 3, 3);
         pylonR.addChild(pylonBaseRed);
 
-        LegacyModelRenderer pylonNose = part(U_GREY, V_GREY, 0.0F, -8.5F, 0.0F);
+        LegacyModelRenderer pylonNose = part(U_GREY, V_GREY, 0.0F, -9.2F, 0.0F);
         pylonNose.addBox(-0.9F, -2.2F, -1.1F, 2, 3, 2);
         pylonR.addChild(pylonNose);
 
-        LegacyModelRenderer upperArmR = part(U_DARK, V_DARK, -0.4F, 1.5F, 0.0F);
-        upperArmR.addBox(-1.3F, 0.0F, -1.3F, 3, 4, 3);
+        LegacyModelRenderer upperArmR = part(U_DARK, V_DARK, -0.4F, 1.4F, 0.0F);
+        upperArmR.addBox(-1.3F, 0.0F, -1.3F, 3, 5, 3);
         rightArm.addChild(upperArmR);
 
-        rightForearm = part(U_DARK, V_DARK, -0.4F, 5.2F, 0.0F);
-        rightForearm.addBox(-1.5F, 0.0F, -1.6F, 3, 5, 3);
+        rightForearm = part(U_DARK, V_DARK, -0.4F, 6.2F, 0.0F);
+        rightForearm.addBox(-1.5F, 0.0F, -1.6F, 3, 6, 3);
         rightArm.addChild(rightForearm);
 
-        LegacyModelRenderer wristRedR = part(U_RED, V_RED, 0.0F, 3.8F, -0.3F);
+        LegacyModelRenderer wristRedR = part(U_RED, V_RED, 0.0F, 4.6F, -0.3F);
         wristRedR.addBox(-1.6F, 0.0F, -1.6F, 3, 2, 3);
         rightForearm.addChild(wristRedR);
 
-        LegacyModelRenderer rightFist = part(U_RED, V_RED, 0.0F, 5.2F, -0.2F);
+        LegacyModelRenderer rightFist = part(U_RED, V_RED, 0.0F, 6.0F, -0.2F);
         rightFist.addBox(-1.2F, 0.0F, -1.3F, 2, 2, 3);
         rightForearm.addChild(rightFist);
 
-        // Mounted Forearm Red Energon Blade Assembly
-        LegacyModelRenderer swordEmitter = part(U_DARK, V_DARK, -0.3F, 3.8F, -1.8F);
+        LegacyModelRenderer swordEmitter = part(U_DARK, V_DARK, -0.3F, 4.6F, -1.8F);
         swordEmitter.addBox(-0.8F, -2.0F, -1.2F, 2, 5, 2);
         setRotateAngle(swordEmitter, -0.35F, 0.0F, 0.0F);
         rightForearm.addChild(swordEmitter);
@@ -202,16 +197,16 @@ public class OmegaPrimusModel extends LegacyModelBase {
         swordEmitter.addChild(swordCoreRed);
 
         LegacyModelRenderer bladeMain = part(U_BLADE, V_BLADE, 0.0F, 3.0F, -0.4F);
-        bladeMain.addBox(-0.6F, 0.0F, -0.9F, 1, 7, 2);
+        bladeMain.addBox(-0.6F, 0.0F, -0.9F, 1, 8, 2);
         swordEmitter.addChild(bladeMain);
 
-        LegacyModelRenderer bladeTip = part(U_BLADE, V_BLADE, 0.0F, 7.0F, 0.0F);
+        LegacyModelRenderer bladeTip = part(U_BLADE, V_BLADE, 0.0F, 8.0F, 0.0F);
         bladeTip.addBox(-0.45F, 0.0F, -0.6F, 1, 3, 1);
         bladeMain.addChild(bladeTip);
 
-        // ===== LEFT ARM (Cloudtrap: Green Sensor Pod + Stealth Wing + Purple Hand) =====
-        leftArm = part(U_DARK, V_DARK, 7.8F, -8.0F, 0.0F);
-        leftArm.addBox(-1.8F, -2.2F, -2.3F, 4, 4, 5); // angular stealth shoulder pod
+        // ===== LEFT ARM (Cloudtrap: Glowing Green Sensor + Long Stealth Wing + Purple Hand) =====
+        leftArm = part(U_DARK, V_DARK, 8.0F, -6.8F, 0.0F);
+        leftArm.addBox(-1.8F, -2.2F, -2.3F, 4, 4, 5);
         setRotateAngle(leftArm, 0.0F, 0.0F, -0.10F);
         torso.addChild(leftArm);
 
@@ -220,30 +215,28 @@ public class OmegaPrimusModel extends LegacyModelBase {
         setRotateAngle(shoulderAngleL, 0.0F, 0.0F, -0.35F);
         leftArm.addChild(shoulderAngleL);
 
-        LegacyModelRenderer sensorGreenL = part(U_GREEN, V_GREEN, 0.8F, -0.8F, -2.45F);
+        LegacyModelRenderer sensorGreenL = part(U_GREEN, V_GREEN, 0.8F, -0.8F, -2.48F);
         sensorGreenL.addBox(-1.0F, -0.6F, -0.25F, 2, 1, 1);
         leftArm.addChild(sensorGreenL);
 
-        LegacyModelRenderer upperArmL = part(U_DARK, V_DARK, 0.4F, 1.6F, 0.0F);
-        upperArmL.addBox(-1.3F, 0.0F, -1.3F, 3, 4, 3);
+        LegacyModelRenderer upperArmL = part(U_DARK, V_DARK, 0.4F, 1.4F, 0.0F);
+        upperArmL.addBox(-1.3F, 0.0F, -1.3F, 3, 5, 3);
         leftArm.addChild(upperArmL);
 
-        leftForearm = part(U_DARK, V_DARK, 0.4F, 5.2F, 0.0F);
-        leftForearm.addBox(-1.4F, 0.0F, -1.5F, 3, 5, 3);
+        leftForearm = part(U_DARK, V_DARK, 0.4F, 6.2F, 0.0F);
+        leftForearm.addBox(-1.4F, 0.0F, -1.5F, 3, 6, 3);
         leftArm.addChild(leftForearm);
 
-        // Angled Stealth Jet Wing Panel attached to outer left forearm
-        LegacyModelRenderer wingBladeL = part(U_GREY, V_GREY, 2.0F, 1.2F, 0.4F);
-        wingBladeL.addBox(-0.6F, -5.0F, -1.2F, 1, 10, 3);
-        setRotateAngle(wingBladeL, 0.06F, 0.0F, -0.18F);
+        LegacyModelRenderer wingBladeL = part(U_GREY, V_GREY, 2.0F, 1.5F, 0.4F);
+        wingBladeL.addBox(-0.6F, -5.5F, -1.2F, 1, 11, 3);
+        setRotateAngle(wingBladeL, 0.06F, 0.0F, -0.16F);
         leftForearm.addChild(wingBladeL);
 
-        LegacyModelRenderer wingStripeGold = part(U_GOLD, V_GOLD, -0.5F, -2.5F, -1.35F);
-        wingStripeGold.addBox(-0.2F, 0.0F, -0.2F, 1, 5, 1);
+        LegacyModelRenderer wingStripeGold = part(U_GOLD, V_GOLD, -0.5F, -3.0F, -1.35F);
+        wingStripeGold.addBox(-0.2F, 0.0F, -0.2F, 1, 6, 1);
         wingBladeL.addChild(wingStripeGold);
 
-        // Iconic Purple Articulated Hand
-        LegacyModelRenderer purplePalm = part(U_PURPLE, V_PURPLE, 0.0F, 4.9F, 0.0F);
+        LegacyModelRenderer purplePalm = part(U_PURPLE, V_PURPLE, 0.0F, 5.8F, 0.0F);
         purplePalm.addBox(-1.3F, 0.0F, -1.4F, 3, 2, 3);
         leftForearm.addChild(purplePalm);
 
@@ -257,85 +250,82 @@ public class OmegaPrimusModel extends LegacyModelBase {
         setRotateAngle(purpleThumb, 0.0F, 0.0F, -0.35F);
         purplePalm.addChild(purpleThumb);
 
-        // ===== RIGHT LEG (Blue Sports-Car/Truck Limb + Cyan Windshield + Yellow/Red Accents) =====
-        rightLeg = part(U_DARK, V_DARK, -3.3F, 1.5F, 0.0F);
-        rightLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 5, 3);
+        // ===== RIGHT LEG (7px Thigh + 10.5px Royal Blue Shin & Boot => touches exact Y=24.0) =====
+        rightLeg = part(U_DARK, V_DARK, -3.5F, 1.0F, 0.0F);
+        rightLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 7, 3);
+        setRotateAngle(rightLeg, 0.0F, 0.0F, 0.04F);
         pelvis.addChild(rightLeg);
 
-        LegacyModelRenderer thighPlateR = part(U_TAN, V_TAN, -0.4F, 0.3F, 0.0F);
-        thighPlateR.addBox(-1.8F, 0.0F, -2.0F, 3, 4, 4);
+        LegacyModelRenderer thighPlateR = part(U_TAN, V_TAN, -0.4F, 0.4F, 0.0F);
+        thighPlateR.addBox(-1.8F, 0.0F, -2.0F, 3, 6, 4);
         rightLeg.addChild(thighPlateR);
 
-        rightShin = part(U_BLUE, V_BLUE, -0.3F, 5.0F, 0.0F);
-        rightShin.addBox(-2.5F, -0.2F, -2.5F, 5, 6, 5); // Royal Blue lower shin housing (reach y=23.3)
+        rightShin = part(U_BLUE, V_BLUE, -0.2F, 7.0F, 0.0F);
+        rightShin.addBox(-2.5F, -0.2F, -2.5F, 5, 9, 5);
+        setRotateAngle(rightShin, 0.0F, 0.0F, -0.04F);
         rightLeg.addChild(rightShin);
 
-        // Cyan Windshield Knee Plate
-        LegacyModelRenderer windshieldKnee = part(U_CYAN, V_CYAN, 0.0F, 0.7F, -2.65F);
+        LegacyModelRenderer windshieldKnee = part(U_CYAN, V_CYAN, 0.0F, 0.8F, -2.65F);
         windshieldKnee.addBox(-2.2F, -1.1F, -0.5F, 4, 2, 1);
         setRotateAngle(windshieldKnee, -0.08F, 0.0F, 0.0F);
         rightShin.addChild(windshieldKnee);
 
-        // Yellow side stripes on Blue leg
-        LegacyModelRenderer blueStripeOuter = part(U_GOLD, V_GOLD, -2.65F, 2.2F, -0.5F);
-        blueStripeOuter.addBox(-0.2F, -1.5F, -1.5F, 1, 3, 3);
+        LegacyModelRenderer blueStripeOuter = part(U_GOLD, V_GOLD, -2.65F, 4.2F, -0.5F);
+        blueStripeOuter.addBox(-0.2F, -3.0F, -1.5F, 1, 6, 3);
         rightShin.addChild(blueStripeOuter);
 
-        LegacyModelRenderer blueStripeInner = part(U_GOLD, V_GOLD, 2.15F, 2.2F, -0.5F);
-        blueStripeInner.addBox(-0.2F, -1.5F, -1.5F, 1, 3, 3);
+        LegacyModelRenderer blueStripeInner = part(U_GOLD, V_GOLD, 2.15F, 4.2F, -0.5F);
+        blueStripeInner.addBox(-0.2F, -3.0F, -1.5F, 1, 6, 3);
         rightShin.addChild(blueStripeInner);
 
-        // Crimson Red lower shin vents / headlights
-        LegacyModelRenderer shinRedR = part(U_RED, V_RED, -1.2F, 3.6F, -2.7F);
+        LegacyModelRenderer shinRedR = part(U_RED, V_RED, -1.2F, 6.6F, -2.7F);
         shinRedR.addBox(-0.9F, -0.6F, -0.3F, 2, 1, 1);
         rightShin.addChild(shinRedR);
 
-        LegacyModelRenderer shinRedL = part(U_RED, V_RED, 1.2F, 3.6F, -2.7F);
+        LegacyModelRenderer shinRedL = part(U_RED, V_RED, 1.2F, 6.6F, -2.7F);
         shinRedL.addBox(-0.9F, -0.6F, -0.3F, 2, 1, 1);
         rightShin.addChild(shinRedL);
 
-        // Royal Blue heavy boot toe + dark sole touching exact Y=24.0
-        LegacyModelRenderer bootToeR = part(U_BLUE, V_BLUE, 0.0F, 5.4F, -1.8F);
-        bootToeR.addBox(-2.4F, -0.9F, -2.0F, 5, 2, 4);
+        LegacyModelRenderer bootToeR = part(U_BLUE, V_BLUE, 0.0F, 9.0F, -1.8F);
+        bootToeR.addBox(-2.4F, -0.8F, -2.0F, 5, 2, 4);
         rightShin.addChild(bootToeR);
 
-        LegacyModelRenderer soleR = part(U_DARK, V_DARK, 0.0F, 6.2F, -0.7F);
+        LegacyModelRenderer soleR = part(U_DARK, V_DARK, 0.0F, 9.9F, -0.7F);
         soleR.addBox(-2.4F, -0.4F, -2.8F, 5, 1, 6);
         rightShin.addChild(soleR);
 
-        // ===== LEFT LEG (Silver-Grey Heavy Armored Limb + Olive Green Knee + Charcoal Foot) =====
-        leftLeg = part(U_DARK, V_DARK, 3.3F, 1.5F, 0.0F);
-        leftLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 5, 3);
+        // ===== LEFT LEG (7px Thigh + 10.5px Silver-Grey Shin & Boot => touches exact Y=24.0) =====
+        leftLeg = part(U_DARK, V_DARK, 3.5F, 1.0F, 0.0F);
+        leftLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 7, 3);
+        setRotateAngle(leftLeg, 0.0F, 0.0F, -0.04F);
         pelvis.addChild(leftLeg);
 
-        LegacyModelRenderer thighPlateL = part(U_TAN, V_TAN, 0.4F, 0.3F, 0.0F);
-        thighPlateL.addBox(-1.2F, 0.0F, -2.0F, 3, 4, 4);
+        LegacyModelRenderer thighPlateL = part(U_TAN, V_TAN, 0.4F, 0.4F, 0.0F);
+        thighPlateL.addBox(-1.2F, 0.0F, -2.0F, 3, 6, 4);
         leftLeg.addChild(thighPlateL);
 
-        leftShin = part(U_GREY, V_GREY, 0.3F, 5.0F, 0.0F);
-        leftShin.addBox(-2.6F, -0.2F, -2.5F, 5, 6, 5); // Massive Silver-Grey lower leg
+        leftShin = part(U_GREY, V_GREY, 0.2F, 7.0F, 0.0F);
+        leftShin.addBox(-2.6F, -0.2F, -2.5F, 5, 9, 5);
+        setRotateAngle(leftShin, 0.0F, 0.0F, 0.04F);
         leftLeg.addChild(leftShin);
 
-        // Olive Green protruding knee guard
-        LegacyModelRenderer oliveKnee = part(U_OLIVE, V_OLIVE, 0.0F, 0.6F, -2.75F);
+        LegacyModelRenderer oliveKnee = part(U_OLIVE, V_OLIVE, 0.0F, 0.8F, -2.75F);
         oliveKnee.addBox(-1.9F, -1.2F, -0.6F, 4, 2, 1);
         leftShin.addChild(oliveKnee);
 
-        // Dark charcoal armored shin vent / thruster recess
-        LegacyModelRenderer shinRecessL = part(U_DARK, V_DARK, 1.6F, 2.8F, -0.8F);
-        shinRecessL.addBox(-0.4F, -1.6F, -1.4F, 2, 3, 3);
+        LegacyModelRenderer shinRecessL = part(U_DARK, V_DARK, 1.6F, 4.8F, -0.8F);
+        shinRecessL.addBox(-0.4F, -2.2F, -1.4F, 2, 4, 3);
         leftShin.addChild(shinRecessL);
 
-        // Heavy Dark Charcoal mechanical foot & toe claws at Y=24.0
-        LegacyModelRenderer footL = part(U_DARK, V_DARK, 0.0F, 5.6F, -1.4F);
-        footL.addBox(-2.6F, -0.7F, -2.4F, 5, 2, 5);
+        LegacyModelRenderer footL = part(U_DARK, V_DARK, 0.0F, 8.9F, -1.4F);
+        footL.addBox(-2.6F, -0.4F, -2.4F, 5, 2, 5);
         leftShin.addChild(footL);
 
-        LegacyModelRenderer clawR = part(U_GREY, V_GREY, -1.3F, 5.9F, -3.5F);
+        LegacyModelRenderer clawR = part(U_GREY, V_GREY, -1.3F, 9.7F, -3.5F);
         clawR.addBox(-0.8F, -0.6F, -0.8F, 2, 1, 2);
         leftShin.addChild(clawR);
 
-        LegacyModelRenderer clawL = part(U_GREY, V_GREY, 1.3F, 5.9F, -3.5F);
+        LegacyModelRenderer clawL = part(U_GREY, V_GREY, 1.3F, 9.7F, -3.5F);
         clawL.addBox(-0.8F, -0.6F, -0.8F, 2, 1, 2);
         leftShin.addChild(clawL);
 
@@ -343,14 +333,14 @@ public class OmegaPrimusModel extends LegacyModelBase {
     }
 
     private LegacyModelRenderer buildBackTread(float xOffset) {
-        LegacyModelRenderer tread = part(U_TREAD, V_TREAD, xOffset, -6.2F, 3.6F);
-        tread.addBox(-1.6F, -6.8F, -1.5F, 3, 14, 3);
+        LegacyModelRenderer tread = part(U_TREAD, V_TREAD, xOffset, -5.5F, 3.5F);
+        tread.addBox(-1.6F, -6.0F, -1.5F, 3, 13, 3);
 
-        LegacyModelRenderer capTop = part(U_TREAD, V_TREAD, 0.0F, -7.1F, 0.0F);
+        LegacyModelRenderer capTop = part(U_TREAD, V_TREAD, 0.0F, -6.3F, 0.0F);
         capTop.addBox(-1.4F, -0.5F, -1.2F, 3, 1, 2);
         tread.addChild(capTop);
 
-        LegacyModelRenderer capBot = part(U_TREAD, V_TREAD, 0.0F, 7.1F, 0.0F);
+        LegacyModelRenderer capBot = part(U_TREAD, V_TREAD, 0.0F, 7.2F, 0.0F);
         capBot.addBox(-1.4F, -0.5F, -1.2F, 3, 1, 2);
         tread.addChild(capBot);
 
@@ -387,7 +377,6 @@ public class OmegaPrimusModel extends LegacyModelBase {
         float assemble = 1.0F - (float) Math.pow(1.0F - clampedP, 3.0);
         float spread = 1.0F - assemble;
 
-        // Combination assembly animation: limbs fly in and lock smoothly into place
         if (spread > 0.001F) {
             pelvis.rotationPointY -= spread * 4.5F;
             head.rotationPointY -= spread * 6.0F;
@@ -403,8 +392,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
             leftLeg.rotationPointY += spread * 3.0F;
         }
 
-        // Heavy titan walk cycle with dynamic knee bend and counter-swinging arms
-        float stride = Mth.cos(limbSwing * 0.6662F) * 0.55F * limbSwingAmount * assemble;
+        float stride = Mth.cos(limbSwing * 0.6662F) * 0.52F * limbSwingAmount * assemble;
         rightLeg.rotateAngleX += stride;
         leftLeg.rotateAngleX -= stride;
         rightShin.rotateAngleX += Math.max(0.0F, -stride) * 0.55F;
@@ -412,7 +400,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
 
         float walkBob = Math.abs(Mth.sin(limbSwing * 0.6662F)) * 0.75F * limbSwingAmount * assemble;
         pelvis.rotationPointY -= walkBob;
-        pelvis.rotateAngleZ += Mth.sin(limbSwing * 0.6662F) * 0.04F * limbSwingAmount * assemble;
+        pelvis.rotateAngleZ += Mth.sin(limbSwing * 0.6662F) * 0.035F * limbSwingAmount * assemble;
 
         float armSwing = Mth.cos(limbSwing * 0.6662F) * 0.42F * limbSwingAmount * assemble;
         rightArm.rotateAngleX -= armSwing + 0.06F;
@@ -420,28 +408,24 @@ public class OmegaPrimusModel extends LegacyModelBase {
         rightForearm.rotateAngleX -= 0.22F;
         leftForearm.rotateAngleX -= 0.26F;
 
-        // Idle titan breathing
         float breath = Mth.sin(ageInTicks * 0.08F) * 0.025F * assemble;
         torso.rotateAngleX += breath;
         rightArm.rotateAngleZ += breath * 0.6F;
         leftArm.rotateAngleZ -= breath * 0.6F;
 
-        // Crouching brace
         if (sneaking) {
             torso.rotateAngleX += 0.20F;
-            pelvis.rotationPointY += 1.2F;
+            pelvis.rotationPointY += 1.5F;
             rightLeg.rotateAngleX -= 0.18F;
             leftLeg.rotateAngleX -= 0.18F;
             rightShin.rotateAngleX += 0.28F;
             leftShin.rotateAngleX += 0.28F;
         }
 
-        // Clamped head tracking
         float clampedYaw = Mth.clamp(netHeadYaw, -55.0F, 55.0F);
         float clampedPitch = Mth.clamp(headPitch, -35.0F, 35.0F);
         faceTarget(head, 1.0F, clampedYaw, clampedPitch);
 
-        // Energon Blade wide sweeping slash
         if (attackAnim > 0.0F) {
             float swing = Mth.sin(attackAnim * (float) Math.PI);
             rightArm.rotateAngleX -= swing * 1.45F;
