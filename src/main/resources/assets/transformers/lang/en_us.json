@@ -397,5 +397,12 @@
   "message.transformers.gestalt.need_mobs_or_core": "Need nearby Transformers (within 24 blocks) or a Gestalt Core to combine!",
   "message.transformers.gestalt.coop_joined": "Linked as Omega Primus turret gunner! (V to fire, Shift or X to eject)",
   "message.transformers.gestalt.coop_left": "Ejected from Omega Primus",
-  "message.transformers.gestalt.coop_full": "Omega Primus already has 4 linked gunners!"
+  "message.transformers.gestalt.coop_full": "Omega Primus already has 4 linked gunners!",
+  "hud.transformers.omega_primus": "OMEGA PRIMUS",
+  "hud.transformers.gestalt.mob_merge": "MERGE %s/4",
+  "hud.transformers.gestalt.core": "CORE MODE",
+  "hud.transformers.gestalt.free": "SELF-POWERED (0 EmB/s)",
+  "hud.transformers.gestalt.controls": "[V] Barrage  [R] Ult  [X] Split",
+  "ability.transformers.omega_primus": "Omega Annihilation",
+  "message.transformers.ultimate.omega_primus": "OMEGA ANNIHILATION UNLEASHED!"
 }

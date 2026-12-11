@@ -11,6 +11,10 @@ A faithful port of the classic Minecraft 1.7.10 **Transformers Mod** to **Minecr
   3. Energon Suit Overcharge from Energy Columns & Power Canisters (`#4`)
   4. Cybertronian Protoform Pod meteors & Orbital Beacon (`#3`)
   5. Interactive 5x5 Assembly Table Recipe Guide with search, craftability filter & auto-fill (`#1`)
+- **`feature/gestalt`**: Adds the **Omega Primus** Gestalt Combiner (~7.5–8 blocks tall) built on top of `custom-features`:
+  - Hybrid combining via **`Enigma of Combination`** (live attraction & NBT-safe merging of up to 4 `TransformerEntity` mobs) or solo **`Gestalt Core`** (powered by `Power Canister` EmB / `Energy Column`).
+  - Articulated 3D `OmegaPrimusModel` with glowing visor, shoulder sensor, windshield knee, and blazing Red Energon Blade.
+  - Combat & Co-op: AOE Energon Blade cleave (LMB), Seismic Slam & footsteps, Dual-Shoulder Barrage (`V`), `Omega Annihilation` plasma beam (`R`), Titan HUD, and up to 4 Co-op turret gunners (`Shift + Right-Click` or `X` near Omega Primus).
 
 ## Classic Features (`main` / `v1.0-classic`)
 
@@ -25,6 +29,7 @@ A faithful port of the classic Minecraft 1.7.10 **Transformers Mod** to **Minecr
 - `V` — Nitro / Jetpack boost (in vehicle mode)
 - `G` — Stealth / Vehicle secondary mode
 - `R` — Suit Ultimate Ability *(available on `custom-features`)*
+- `X` — Combine / Separate **Omega Primus** Gestalt or Co-op Gunner link *(available on `feature/gestalt`)*
 
 ## Building
 

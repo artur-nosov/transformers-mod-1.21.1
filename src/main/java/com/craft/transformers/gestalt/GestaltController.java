@@ -2,10 +2,12 @@ package com.craft.transformers.gestalt;
 
 import com.craft.transformers.TransformersMod;
 import com.craft.transformers.cloudtrap.CloudtrapController;
+import com.craft.transformers.cloudtrap.MissileEntity;
 import com.craft.transformers.cloudtrap.TFPlayerData;
 import com.craft.transformers.energy.PowerCanisterItem;
 import com.craft.transformers.registry.ModAttachments;
 import com.craft.transformers.registry.ModEntities;
+import com.craft.transformers.registry.ModSounds;
 import com.craft.transformers.transformer.EnergonLaserEntity;
 import com.craft.transformers.transformer.TransformerArmorItem;
 import com.craft.transformers.transformer.TransformerEntity;
@@ -26,14 +28,23 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -43,6 +54,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -82,6 +94,9 @@ public final class GestaltController {
     private static final Map<UUID, UUID> GUNNER_TO_LEADER = new HashMap<>();
     private static final Map<UUID, Integer> GUNNER_SLOT = new HashMap<>();
     private static final Map<UUID, Integer> GUNNER_FIRE_COOLDOWN = new HashMap<>();
+    private static final Map<UUID, Long> LAST_CLEAVE_TICK = new HashMap<>();
+    private static final Map<UUID, Integer> GESTALT_BARRAGE_CD = new HashMap<>();
+    private static final Map<UUID, Vec3> LAST_STEP_POS = new HashMap<>();
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, path);
@@ -414,6 +429,239 @@ public final class GestaltController {
                 deactivateGestalt(serverPlayer, data, "message.transformers.gestalt.out_of_energy");
             }
         }
+
+        UUID pid = serverPlayer.getUUID();
+        int barCd = GESTALT_BARRAGE_CD.getOrDefault(pid, 0);
+        if (barCd > 0) {
+            GESTALT_BARRAGE_CD.put(pid, barCd - 1);
+        }
+
+        if (data.isFullyGestalt() && serverPlayer.onGround() && serverPlayer.tickCount % 12 == 0) {
+            Vec3 cur = serverPlayer.position();
+            Vec3 prev = LAST_STEP_POS.get(pid);
+            if (prev != null) {
+                double dx = cur.x - prev.x;
+                double dz = cur.z - prev.z;
+                if (dx * dx + dz * dz > 0.35) {
+                    ServerLevel sl = serverPlayer.serverLevel();
+                    sl.playSound(null, cur.x, cur.y, cur.z, SoundEvents.IRON_GOLEM_STEP, SoundSource.PLAYERS, 1.1F, 0.45F);
+                    sl.playSound(null, cur.x, cur.y, cur.z, SoundEvents.DEEPSLATE_STEP, SoundSource.PLAYERS, 0.8F, 0.5F);
+                    sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, cur.x, cur.y + 0.1, cur.z, 4, 0.9, 0.1, 0.9, 0.02);
+                }
+            }
+            LAST_STEP_POS.put(pid, cur);
+        } else if (!data.isGestaltMode()) {
+            LAST_STEP_POS.remove(pid);
+        }
+    }
+
+    private static boolean isFriendlyGunner(Entity entity, ServerPlayer leader) {
+        return entity instanceof ServerPlayer sp && leader.getUUID().equals(GUNNER_TO_LEADER.get(sp.getUUID()));
+    }
+
+    @SubscribeEvent
+    public static void onAttackEntity(AttackEntityEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        TFPlayerData data = sp.getData(ModAttachments.PLAYER_DATA);
+        if (!data.isFullyGestalt()) return;
+
+        ServerLevel level = sp.serverLevel();
+        long now = level.getGameTime();
+        if (now - LAST_CLEAVE_TICK.getOrDefault(sp.getUUID(), 0L) < 10L) {
+            return;
+        }
+        LAST_CLEAVE_TICK.put(sp.getUUID(), now);
+
+        if (event.getTarget() instanceof LivingEntity primary && !isFriendlyGunner(primary, sp)) {
+            primary.igniteForSeconds(3.0F);
+        }
+
+        Vec3 look = sp.getLookAngle().normalize();
+        Vec3 center = sp.position().add(look.scale(4.5)).add(0.0, 2.0, 0.0);
+        AABB arc = new AABB(center, center).inflate(4.2, 2.8, 4.2);
+        float cleaveDmg = 10.0F + data.getMergedMobCount() * 1.5F;
+
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, arc)) {
+            if (target == sp || target == event.getTarget() || isFriendlyGunner(target, sp)) continue;
+            target.hurt(sp.damageSources().playerAttack(sp), cleaveDmg);
+            target.igniteForSeconds(3.0F);
+            Vec3 away = target.position().subtract(sp.position());
+            Vec3 kb = away.lengthSqr() > 0.01 ? away.normalize().scale(1.15).add(0.0, 0.35, 0.0) : new Vec3(0.0, 0.4, 0.0);
+            target.push(kb.x, kb.y, kb.z);
+            target.hurtMarked = true;
+        }
+
+        Vec3 horizLook = new Vec3(look.x, 0.0, look.z);
+        Vec3 fwd = horizLook.lengthSqr() > 1.0E-4 ? horizLook.normalize() : new Vec3(0.0, 0.0, 1.0);
+        Vec3 right = new Vec3(-fwd.z, 0.0, fwd.x);
+        for (int i = -2; i <= 2; i++) {
+            Vec3 p = sp.position().add(fwd.scale(4.2)).add(right.scale(i * 1.3)).add(0.0, 2.6 + Math.abs(i) * 0.25, 0.0);
+            level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 4, 0.25, 0.25, 0.25, 0.04);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 3, 0.25, 0.25, 0.25, 0.06);
+        }
+        level.sendParticles(ParticleTypes.SWEEP_ATTACK, center.x, center.y + 0.6, center.z, 3, 1.6, 0.4, 1.6, 0.0);
+        level.playSound(null, sp.getX(), sp.getY() + 2.0, sp.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.3F, 0.6F);
+        level.playSound(null, sp.getX(), sp.getY() + 2.0, sp.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7F, 0.75F);
+    }
+
+    @SubscribeEvent
+    public static void onLivingFall(LivingFallEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        TFPlayerData data = sp.getData(ModAttachments.PLAYER_DATA);
+        if (!data.isFullyGestalt() || event.getDistance() < 2.2F) return;
+
+        ServerLevel level = sp.serverLevel();
+        float power = Mth.clamp(event.getDistance() / 6.0F, 0.7F, 2.2F);
+        double radius = 5.5 + power * 2.0;
+        float dmg = 8.0F * power + data.getMergedMobCount();
+
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(radius, 3.0, radius))) {
+            if (target == sp || isFriendlyGunner(target, sp)) continue;
+            target.hurt(sp.damageSources().explosion(sp, sp), dmg);
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            Vec3 away = target.position().subtract(sp.position());
+            Vec3 kb = away.lengthSqr() > 0.01 ? away.normalize().scale(1.4 * power).add(0.0, 0.55 * power, 0.0) : new Vec3(0.0, 0.7, 0.0);
+            target.push(kb.x, kb.y, kb.z);
+            target.hurtMarked = true;
+        }
+
+        for (int i = 0; i < 16; i++) {
+            double a = (2.0 * Math.PI * i) / 16.0;
+            double rx = sp.getX() + Math.cos(a) * (radius * 0.55);
+            double rz = sp.getZ() + Math.sin(a) * (radius * 0.55);
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, rx, sp.getY() + 0.25, rz, 2, 0.4, 0.15, 0.4, 0.05);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, rx, sp.getY() + 0.3, rz, 3, 0.4, 0.2, 0.4, 0.12);
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION, sp.getX(), sp.getY() + 0.4, sp.getZ(), 6, 2.2, 0.3, 2.2, 0.05);
+        level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.6F, 0.6F);
+        level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 0.45F);
+    }
+
+    @SubscribeEvent
+    public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp) {
+            TFPlayerData data = sp.getData(ModAttachments.PLAYER_DATA);
+            if (data.isFullyGestalt()) {
+                float mult = data.getMergedMobCount() >= 4 ? 0.40F : 0.50F;
+                event.setAmount(event.getAmount() * mult);
+            }
+        }
+    }
+
+    public static boolean tryFireGestaltBarrage(ServerPlayer player) {
+        TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
+        if (!data.isFullyGestalt()) return false;
+
+        UUID pid = player.getUUID();
+        if (GESTALT_BARRAGE_CD.getOrDefault(pid, 0) > 0) return true;
+
+        boolean columnPowered = data.isOvercharged() && data.getOverchargeSource() == TFPlayerData.OVERCHARGE_COLUMN;
+        if (!player.getAbilities().instabuild && data.getMergedMobCount() < 4 && !columnPowered) {
+            if (!drainEnergon(player, 20)) return true;
+        }
+
+        ServerLevel level = player.serverLevel();
+        float yawRad = (float) Math.toRadians(player.yBodyRot);
+        double rightX = Math.cos(yawRad) * 2.1;
+        double rightZ = Math.sin(yawRad) * 2.1;
+        double launchY = player.getY() + 6.0;
+
+        // Right Shoulder (Skystrike Pylon): 2x Missiles
+        double rOriginX = player.getX() - rightX;
+        double rOriginZ = player.getZ() - rightZ;
+        for (float yawOff : new float[]{-4.0F, 4.0F}) {
+            MissileEntity missile = new MissileEntity(level, player);
+            missile.setPos(rOriginX, launchY, rOriginZ);
+            missile.shootFromRotation(player, player.getXRot(), player.getYRot() + yawOff, 0.0F, 3.6F, 0.3F);
+            level.addFreshEntity(missile);
+        }
+
+        // Left Shoulder (Cloudtrap Stealth Pod): 2x Green Piercing Energon Lasers
+        double lOriginX = player.getX() + rightX;
+        double lOriginZ = player.getZ() + rightZ;
+        for (float yawOff : new float[]{-2.5F, 2.5F}) {
+            EnergonLaserEntity laser = new EnergonLaserEntity(level, player, 11.0F, 0x2BFF5E, true);
+            laser.setPos(lOriginX, launchY, lOriginZ);
+            laser.shootFromRotation(player, player.getXRot(), player.getYRot() + yawOff, 0.0F, 4.2F, 0.2F);
+            level.addFreshEntity(laser);
+        }
+
+        level.sendParticles(ParticleTypes.FLAME, rOriginX, launchY, rOriginZ, 10, 0.3, 0.3, 0.3, 0.08);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, lOriginX, launchY, lOriginZ, 12, 0.3, 0.3, 0.3, 0.1);
+        level.playSound(null, player.getX(), launchY, player.getZ(), ModSounds.TANK_FIRE.get(), SoundSource.PLAYERS, 1.2F, 0.7F);
+        level.playSound(null, player.getX(), launchY, player.getZ(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.0F, 1.2F);
+
+        int cd = (data.isOvercharged() || data.getMergedMobCount() >= 4) ? 20 : 30;
+        GESTALT_BARRAGE_CD.put(pid, cd);
+        return true;
+    }
+
+    public static void tryUseOmegaAnnihilation(ServerPlayer player, TFPlayerData data) {
+        ServerLevel level = player.serverLevel();
+        int cd = player.getAbilities().instabuild ? 50 : (data.isOvercharged() ? 270 : 360);
+
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle().normalize();
+        Vec3 end = eye.add(look.scale(32.0));
+        HitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        Vec3 strike = hit.getType() == HitResult.Type.MISS ? end : hit.getLocation();
+        double dist = Math.max(3.0, eye.distanceTo(strike));
+
+        Set<LivingEntity> hitSet = new HashSet<>();
+        float beamDmg = 26.0F + data.getMergedMobCount() * 2.5F;
+
+        for (double d = 2.0; d <= dist; d += 0.9) {
+            Vec3 pt = eye.add(look.scale(d));
+            level.sendParticles(ParticleTypes.FLAME, pt.x, pt.y, pt.z, 2, 0.35, 0.35, 0.35, 0.04);
+            level.sendParticles(ParticleTypes.DRAGON_BREATH, pt.x, pt.y, pt.z, 2, 0.3, 0.3, 0.3, 0.02);
+            level.sendParticles(ParticleTypes.END_ROD, pt.x, pt.y, pt.z, 1, 0.2, 0.2, 0.2, 0.01);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pt.x, pt.y, pt.z, 3, 0.4, 0.4, 0.4, 0.08);
+
+            AABB box = new AABB(pt.x - 3.2, pt.y - 3.2, pt.z - 3.2, pt.x + 3.2, pt.y + 3.2, pt.z + 3.2);
+            for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box)) {
+                if (target == player || isFriendlyGunner(target, player) || !hitSet.add(target)) continue;
+                target.hurt(player.damageSources().indirectMagic(player, player), beamDmg);
+                target.igniteForSeconds(5.0F);
+                target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
+                Vec3 kb = look.scale(1.6).add(0.0, 0.45, 0.0);
+                target.push(kb.x, kb.y, kb.z);
+                target.hurtMarked = true;
+            }
+        }
+
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt != null) {
+            bolt.moveTo(strike.x, strike.y, strike.z);
+            bolt.setVisualOnly(true);
+            level.addFreshEntity(bolt);
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, strike.x, strike.y + 0.5, strike.z, 3, 1.5, 0.8, 1.5, 0.05);
+        level.sendParticles(ParticleTypes.FLAME, strike.x, strike.y + 0.5, strike.z, 36, 2.5, 1.2, 2.5, 0.16);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, strike.x, strike.y + 0.8, strike.z, 40, 2.8, 1.2, 2.8, 0.25);
+
+        AABB blastBox = new AABB(strike.x - 6.5, strike.y - 4.0, strike.z - 6.5, strike.x + 6.5, strike.y + 5.0, strike.z + 6.5);
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, blastBox)) {
+            if (target == player || isFriendlyGunner(target, player)) continue;
+            target.hurt(player.damageSources().explosion(player, player), 10.0F);
+            Vec3 away = target.position().subtract(strike);
+            Vec3 kb = away.lengthSqr() > 0.01 ? away.normalize().scale(1.8).add(0.0, 0.6, 0.0) : new Vec3(0.0, 0.7, 0.0);
+            target.push(kb.x, kb.y, kb.z);
+            target.hurtMarked = true;
+        }
+
+        level.playSound(null, strike.x, strike.y, strike.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.8F, 0.65F);
+        level.playSound(null, strike.x, strike.y, strike.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.8F, 0.75F);
+        level.playSound(null, strike.x, strike.y, strike.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.5F, 0.6F);
+
+        data.setAbilityCooldown(cd);
+        data.setAbilityMaxCooldown(cd);
+        player.displayClientMessage(
+                Component.translatable("message.transformers.ultimate.omega_primus")
+                        .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                true
+        );
+        CloudtrapController.syncIfServer(player, data);
     }
 
     @SubscribeEvent
@@ -436,6 +684,9 @@ public final class GestaltController {
                 detachGunner(sp, false);
             }
             TFPlayerData data = sp.getData(ModAttachments.PLAYER_DATA);
+            LAST_CLEAVE_TICK.remove(sp.getUUID());
+            GESTALT_BARRAGE_CD.remove(sp.getUUID());
+            LAST_STEP_POS.remove(sp.getUUID());
             if (data.isGestaltMode() || data.getGestaltTicks() > 0 || data.getMergedMobCount() > 0
                     || PENDING_MERGES.containsKey(sp.getUUID())) {
                 data.setGestaltMode(false);
@@ -457,6 +708,9 @@ public final class GestaltController {
                 detachGunner(sp, false);
             }
             TFPlayerData data = sp.getData(ModAttachments.PLAYER_DATA);
+            LAST_CLEAVE_TICK.remove(sp.getUUID());
+            GESTALT_BARRAGE_CD.remove(sp.getUUID());
+            LAST_STEP_POS.remove(sp.getUUID());
             if (data.isGestaltMode() || data.getGestaltTicks() > 0 || data.getMergedMobCount() > 0
                     || PENDING_MERGES.containsKey(sp.getUUID())) {
                 data.setGestaltMode(false);
@@ -472,6 +726,9 @@ public final class GestaltController {
 
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
+        LAST_CLEAVE_TICK.clear();
+        GESTALT_BARRAGE_CD.clear();
+        LAST_STEP_POS.clear();
         MinecraftServer server = event.getServer();
         for (ServerLevel level : server.getAllLevels()) {
             for (UUID leaderId : new ArrayList<>(PENDING_MERGES.keySet())) {

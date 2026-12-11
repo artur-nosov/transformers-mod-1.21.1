@@ -397,5 +397,12 @@
   "message.transformers.gestalt.need_mobs_or_core": "Потрібні трансформери поруч (до 24 блоків) або Ядро Гештальта!",
   "message.transformers.gestalt.coop_joined": "Ви підключились як стрілець Omega Primus! (V — вогонь, Shift або X — вийти)",
   "message.transformers.gestalt.coop_left": "Ви від'єднались від Omega Primus",
-  "message.transformers.gestalt.coop_full": "На Omega Primus вже зайняті всі 4 місця стрільців!"
+  "message.transformers.gestalt.coop_full": "На Omega Primus вже зайняті всі 4 місця стрільців!",
+  "hud.transformers.omega_primus": "OMEGA PRIMUS",
+  "hud.transformers.gestalt.mob_merge": "ЗЛИТТЯ %s/4",
+  "hud.transformers.gestalt.core": "ЯДРО",
+  "hud.transformers.gestalt.free": "АВТОНОМНО (0 EmB/с)",
+  "hud.transformers.gestalt.controls": "[V] Залп  [R] Ульта  [X] Вихід",
+  "ability.transformers.omega_primus": "Омега-Анігіляція",
+  "message.transformers.ultimate.omega_primus": "ОМЕГА-АНІГІЛЯЦІЯ АКТИВОВАНА!"
 }

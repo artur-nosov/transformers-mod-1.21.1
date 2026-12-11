@@ -1,6 +1,7 @@
 package com.craft.transformers.cloudtrap;
 
 import com.craft.transformers.energy.PowerCanisterItem;
+import com.craft.transformers.gestalt.GestaltController;
 import com.craft.transformers.network.SyncPlayerTFStatePayload;
 import com.craft.transformers.registry.ModAttachments;
 import com.craft.transformers.registry.ModDataComponents;
@@ -365,6 +366,11 @@ public final class CloudtrapController {
         TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
         if (data.getAbilityCooldown() > 0) return;
 
+        if (data.isFullyGestalt()) {
+            GestaltController.tryUseOmegaAnnihilation(player, data);
+            return;
+        }
+
         int cooldown = player.getAbilities().instabuild ? 40 : switch (type) {
             case SKYSTRIKE -> 200;
             case CLOUDTRAP, SUBWOOFER -> 240;
@@ -656,6 +662,9 @@ public final class CloudtrapController {
     @SubscribeEvent
     public static void onLivingFall(LivingFallEvent event) {
         if (event.getEntity() instanceof Player player) {
+            if (player.getData(ModAttachments.PLAYER_DATA).isFullyGestalt()) {
+                return;
+            }
             TransformerType type = TransformerArmorItem.getFullSetType(player);
             if (type != null) {
                 float mult = type.getFallDamageMultiplier();

@@ -64,7 +64,7 @@ public record PlayerTransformPayload(int action, boolean flag) implements Custom
                     data.setNitroBoosting(active);
                 }
                 case ACTION_FIRE_MISSILE -> {
-                    if (!GestaltController.tryFireCoopTurret(player)) {
+                    if (!GestaltController.tryFireCoopTurret(player) && !GestaltController.tryFireGestaltBarrage(player)) {
                         CloudtrapController.tryFireJetMissile(player);
                     }
                 }

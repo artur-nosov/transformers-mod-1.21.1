@@ -61,9 +61,60 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
         TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
         float progress = data.getTransformProgress(partialTick);
         boolean overcharged = data.isOvercharged();
+        boolean inGestalt = data.isGestaltMode() || data.getGestaltTicks() > 0;
         Font font = mc.font;
 
-        if (progress > 0.01F) {
+        if (inGestalt) {
+            int gx = 6;
+            int gy = 6;
+            int gw = 178;
+            int gh = 42;
+            int borderColor = ((player.tickCount / 10) % 2 == 0) ? 0xFFFFC838 : 0xFFE04828;
+            g.fill(gx, gy, gx + gw, gy + gh, 0xAA10141C);
+            g.renderOutline(gx, gy, gw, gh, borderColor);
+
+            String titleStr = Component.translatable("hud.transformers.omega_primus").getString();
+            g.drawString(font, titleStr, gx + 5, gy + 4, 0xFFE055, true);
+
+            String badgeStr;
+            int badgeColor;
+            if (data.getGestaltSource() == TFPlayerData.GESTALT_MOB_MERGE) {
+                badgeStr = Component.translatable("hud.transformers.gestalt.mob_merge", data.getMergedMobCount()).getString();
+                badgeColor = 0x44FF77;
+            } else {
+                badgeStr = Component.translatable("hud.transformers.gestalt.core").getString();
+                badgeColor = 0x5FEEEE;
+            }
+            int badgeW = font.width(badgeStr);
+            g.drawString(font, badgeStr, gx + gw - badgeW - 5, gy + 4, badgeColor, true);
+
+            String powerStr;
+            int powerColor;
+            if (data.getMergedMobCount() >= 4) {
+                powerStr = Component.translatable("hud.transformers.gestalt.free").getString();
+                powerColor = 0x44FF77;
+            } else if (overcharged && data.getOverchargeSource() == TFPlayerData.OVERCHARGE_COLUMN) {
+                powerStr = Component.translatable("hud.transformers.overcharge.column").getString();
+                powerColor = 0x5FEEEE;
+            } else {
+                int total = 0;
+                for (ItemStack s : player.getInventory().items) {
+                    if (s.getItem() instanceof PowerCanisterItem) {
+                        total += PowerCanisterItem.getStored(s);
+                    }
+                }
+                ItemStack offhand = player.getOffhandItem();
+                if (offhand.getItem() instanceof PowerCanisterItem) {
+                    total += PowerCanisterItem.getStored(offhand);
+                }
+                powerStr = "EmB: " + (total >= 1000 ? String.format("%.1fk", total / 1000.0F) : total);
+                powerColor = total >= 100 ? 0x5FEEEE : 0xFF6655;
+            }
+            g.drawString(font, powerStr, gx + 5, gy + 16, powerColor, true);
+
+            String controlsStr = Component.translatable("hud.transformers.gestalt.controls").getString();
+            g.drawString(font, controlsStr, gx + 5, gy + 28, 0xA8B8C8, true);
+        } else if (progress > 0.01F) {
             int slideOffset = Math.round((1.0F - progress) * 215.0F);
             int x = 6 - slideOffset;
 
@@ -166,22 +217,24 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
         boolean ready = abCd <= 0;
         g.fill(ax, ay, ax + aw, ay + ah, 0x880D1218);
         if (ready) {
-            g.fill(ax + 1, ay + 1, ax + aw - 1, ay + ah - 1, 0x4400E5FF);
+            g.fill(ax + 1, ay + 1, ax + aw - 1, ay + ah - 1, inGestalt ? 0x44FFAA22 : 0x4400E5FF);
         } else {
             float ratio = Math.clamp(1.0F - (float) abCd / abMax, 0.0F, 1.0F);
             int fillW = Math.round((aw - 2) * ratio);
             if (fillW > 0) {
-                g.fill(ax + 1, ay + 1, ax + 1 + fillW, ay + ah - 1, 0x662FA8CC);
+                g.fill(ax + 1, ay + 1, ax + 1 + fillW, ay + ah - 1, inGestalt ? 0x66CC7722 : 0x662FA8CC);
             }
         }
-        g.renderOutline(ax, ay, aw, ah, ready ? 0xFF5FEEEE : 0xFF3E4C5E);
+        g.renderOutline(ax, ay, aw, ah, ready ? (inGestalt ? 0xFFFFCC33 : 0xFF5FEEEE) : 0xFF3E4C5E);
 
-        String abName = Component.translatable("ability.transformers." + type.getId()).getString();
+        String abName = Component.translatable(
+                inGestalt ? "ability.transformers.omega_primus" : "ability.transformers." + type.getId()
+        ).getString();
         String statusStr = ready
                 ? Component.translatable("hud.transformers.ready").getString()
                 : String.format("%.1fs", abCd / 20.0F);
         g.drawString(font, "[R] " + abName, ax + 5, ay + 5, ready ? 0xFFFFFF : 0xB0C0D0, true);
         int stW = font.width(statusStr);
-        g.drawString(font, statusStr, ax + aw - stW - 5, ay + 5, ready ? 0x5FEEEE : 0xFFAA44, true);
+        g.drawString(font, statusStr, ax + aw - stW - 5, ay + 5, ready ? (inGestalt ? 0xFFFFCC33 : 0x5FEEEE) : 0xFFAA44, true);
     }
 }
