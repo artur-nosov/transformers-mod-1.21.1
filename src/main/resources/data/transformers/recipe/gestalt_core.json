@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACA",
+    "TPT",
+    "AOA"
+  ],
+  "key": {
+    "A": {
+      "item": "transformers:advanced_circuit"
+    },
+    "C": {
+      "item": "transformers:energon_coil"
+    },
+    "T": {
+      "item": "transformers:block_of_transformium_alloy"
+    },
+    "P": {
+      "item": "transformers:power_canister_diamond"
+    },
+    "O": {
+      "item": "transformers:transmission_orb"
+    }
+  },
+  "result": {
+    "id": "transformers:gestalt_core",
+    "count": 1
+  }
+}

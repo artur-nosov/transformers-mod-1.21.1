@@ -25,7 +25,10 @@ public record SyncPlayerTFStatePayload(
         int abilityCooldown,
         int abilityMaxCooldown,
         int overchargeTicks,
-        int overchargeSource
+        int overchargeSource,
+        boolean gestaltMode,
+        int gestaltTicks,
+        int gestaltSource
 ) implements CustomPacketPayload {
 
     public static final Type<SyncPlayerTFStatePayload> TYPE = new Type<>(
@@ -47,6 +50,9 @@ public record SyncPlayerTFStatePayload(
                             ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            buf.readBoolean(),
+                            ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf)
                     );
                 }
@@ -65,6 +71,9 @@ public record SyncPlayerTFStatePayload(
                     ByteBufCodecs.VAR_INT.encode(buf, val.abilityMaxCooldown());
                     ByteBufCodecs.VAR_INT.encode(buf, val.overchargeTicks());
                     ByteBufCodecs.VAR_INT.encode(buf, val.overchargeSource());
+                    buf.writeBoolean(val.gestaltMode());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.gestaltTicks());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.gestaltSource());
                 }
             };
 
@@ -81,7 +90,10 @@ public record SyncPlayerTFStatePayload(
                 data.getAbilityCooldown(),
                 data.getAbilityMaxCooldown(),
                 data.getOverchargeTicks(),
-                data.getOverchargeSource()
+                data.getOverchargeSource(),
+                data.isGestaltMode(),
+                data.getGestaltTicks(),
+                data.getGestaltSource()
         );
     }
 
@@ -111,6 +123,11 @@ public record SyncPlayerTFStatePayload(
                 data.setAbilityCooldown(payload.abilityCooldown());
                 data.setAbilityMaxCooldown(payload.abilityMaxCooldown());
                 data.setOvercharge(payload.overchargeTicks(), payload.overchargeSource());
+                data.setGestaltMode(payload.gestaltMode());
+                data.setGestaltSource(payload.gestaltSource());
+                if (target != localPlayer || Math.abs(data.getGestaltTicks() - payload.gestaltTicks()) > 6) {
+                    data.setGestaltTicks(payload.gestaltTicks());
+                }
                 if (modeChanged) {
                     target.refreshDimensions();
                 }

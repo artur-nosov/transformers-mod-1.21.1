@@ -34,6 +34,15 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     private int overchargeTicks = 0;
     private int overchargeSource = OVERCHARGE_NONE;
 
+    public static final int MAX_GESTALT_TICKS = 30;
+    public static final int GESTALT_NONE = 0;
+    public static final int GESTALT_CORE = 1;
+    public static final int GESTALT_MOB_MERGE = 2;
+    private boolean gestaltMode = false;
+    private int gestaltTicks = 0;
+    private int prevGestaltTicks = 0;
+    private int gestaltSource = GESTALT_NONE;
+
     public float getTransformProgress(float partialTick) {
         return Mth.clamp(Mth.lerp(partialTick, prevTransformTicks, transformTicks) / (float) MAX_TRANSFORM_TICKS, 0.0F, 1.0F);
     }
@@ -54,6 +63,7 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         prevTransformTicks = transformTicks;
         prevNitro = nitro;
         prevForwardKmph = forwardKmph;
+        prevGestaltTicks = gestaltTicks;
 
         if (vehicleMode) {
             if (transformTicks < MAX_TRANSFORM_TICKS) transformTicks++;
@@ -73,6 +83,17 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
             overchargeTicks--;
             if (overchargeTicks == 0) {
                 overchargeSource = OVERCHARGE_NONE;
+            }
+        }
+
+        if (gestaltMode) {
+            if (gestaltTicks < MAX_GESTALT_TICKS) gestaltTicks++;
+        } else {
+            if (gestaltTicks > 0) {
+                gestaltTicks--;
+                if (gestaltTicks == 0) {
+                    gestaltSource = GESTALT_NONE;
+                }
             }
         }
 
@@ -133,6 +154,23 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         this.overchargeSource = this.overchargeTicks > 0 ? source : OVERCHARGE_NONE;
     }
 
+    public boolean isGestaltMode() { return gestaltMode; }
+    public void setGestaltMode(boolean gestaltMode) { this.gestaltMode = gestaltMode; }
+
+    public int getGestaltTicks() { return gestaltTicks; }
+    public void setGestaltTicks(int ticks) {
+        this.gestaltTicks = Mth.clamp(ticks, 0, MAX_GESTALT_TICKS);
+        this.prevGestaltTicks = this.gestaltTicks;
+    }
+
+    public float getGestaltProgress(float partialTick) {
+        return Mth.clamp(Mth.lerp(partialTick, prevGestaltTicks, gestaltTicks) / (float) MAX_GESTALT_TICKS, 0.0F, 1.0F);
+    }
+
+    public boolean isFullyGestalt() { return gestaltMode && gestaltTicks >= MAX_GESTALT_TICKS; }
+    public int getGestaltSource() { return gestaltSource; }
+    public void setGestaltSource(int source) { this.gestaltSource = source; }
+
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
@@ -146,6 +184,9 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         tag.putInt("AbilityMaxCooldown", abilityMaxCooldown);
         tag.putInt("OverchargeTicks", overchargeTicks);
         tag.putInt("OverchargeSource", overchargeSource);
+        tag.putBoolean("GestaltMode", gestaltMode);
+        tag.putInt("GestaltTicks", gestaltTicks);
+        tag.putInt("GestaltSource", gestaltSource);
         return tag;
     }
 
@@ -164,5 +205,9 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         this.abilityMaxCooldown = tag.contains("AbilityMaxCooldown") ? Math.max(1, tag.getInt("AbilityMaxCooldown")) : 200;
         this.overchargeTicks = Math.max(0, tag.getInt("OverchargeTicks"));
         this.overchargeSource = this.overchargeTicks > 0 ? tag.getInt("OverchargeSource") : OVERCHARGE_NONE;
+        this.gestaltMode = tag.getBoolean("GestaltMode");
+        this.gestaltTicks = Mth.clamp(tag.getInt("GestaltTicks"), 0, MAX_GESTALT_TICKS);
+        this.prevGestaltTicks = this.gestaltTicks;
+        this.gestaltSource = this.gestaltTicks > 0 ? tag.getInt("GestaltSource") : GESTALT_NONE;
     }
 }

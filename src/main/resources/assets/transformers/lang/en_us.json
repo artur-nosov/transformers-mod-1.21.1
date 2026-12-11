@@ -379,5 +379,17 @@
   "message.transformers.beacon.locked": "Orbital lock confirmed [%s, %s, %s]! Protoform Pod inbound!",
   "message.transformers.pod.incoming": "A Cybertronian Protoform Pod is streaking across the sky!",
   "message.transformers.pod.landed": "Protoform Pod impacted at [%s, %s, %s]!",
-  "message.transformers.pod.landed_with_transformer": "Protoform Pod impacted at [%s, %s, %s] — a live Transformer emerged!"
+  "message.transformers.pod.landed_with_transformer": "Protoform Pod impacted at [%s, %s, %s] — a live Transformer emerged!",
+  "item.transformers.gestalt_core": "Gestalt Combiner Core",
+  "item.transformers.enigma_of_combination": "Enigma of Combination",
+  "tooltip.transformers.gestalt_core": "Combine into Omega Primus (requires full suit + EmB canister or Energy Column)",
+  "tooltip.transformers.enigma_of_combination": "Ancient Cybertronian relic: unite Transformers into Omega Primus",
+  "key.transformers.gestalt_combine": "Gestalt Combine / Separate",
+  "message.transformers.gestalt.combined": "OMEGA PRIMUS COMBINED!",
+  "message.transformers.gestalt.separated": "Gestalt separated back to normal form",
+  "message.transformers.gestalt.need_suit": "Wear a full Transformer suit to form Omega Primus!",
+  "message.transformers.gestalt.need_item": "Carry a Gestalt Core or Enigma of Combination!",
+  "message.transformers.gestalt.no_space": "Not enough open headroom (needs 8 blocks clearance)!",
+  "message.transformers.gestalt.need_energy": "Need at least 100 EmB in Power Canisters or stand near an Energy Column!",
+  "message.transformers.gestalt.out_of_energy": "Energon depleted — Gestalt disengaging!"
 }

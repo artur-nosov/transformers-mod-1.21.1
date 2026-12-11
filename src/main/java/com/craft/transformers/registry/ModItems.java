@@ -5,6 +5,8 @@ import com.craft.transformers.cloudtrap.CloudtrapArmorItem;
 import com.craft.transformers.cloudtrap.FlamethrowerItem;
 import com.craft.transformers.energy.EnergonFuelCanisterItem;
 import com.craft.transformers.energy.PowerCanisterItem;
+import com.craft.transformers.gestalt.EnigmaOfCombinationItem;
+import com.craft.transformers.gestalt.GestaltCoreItem;
 import com.craft.transformers.groundbridge.CoordinateStorageDriveItem;
 import com.craft.transformers.groundbridge.DataCoreItem;
 import com.craft.transformers.groundbridge.DataCoreType;
@@ -138,6 +140,12 @@ public final class ModItems {
 
     public static final DeferredItem<OrbitalBeaconItem> ORBITAL_BEACON = ITEMS.register("orbital_beacon", () ->
             new OrbitalBeaconItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+
+    public static final DeferredItem<GestaltCoreItem> GESTALT_CORE = ITEMS.register("gestalt_core", () ->
+            new GestaltCoreItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
+    public static final DeferredItem<EnigmaOfCombinationItem> ENIGMA_OF_COMBINATION = ITEMS.register("enigma_of_combination", () ->
+            new EnigmaOfCombinationItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     // Cloudtrap Transformer Armor, Weapon, and Ammo
     public static final DeferredItem<CloudtrapArmorItem> CLOUDTRAP_HEAD = ITEMS.register("cloudtrap_head", () ->

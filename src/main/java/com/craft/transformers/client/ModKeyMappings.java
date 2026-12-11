@@ -40,5 +40,13 @@ public final class ModKeyMappings {
             CATEGORY
     );
 
+    public static final KeyMapping GESTALT_COMBINE = new KeyMapping(
+            "key.transformers.gestalt_combine",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_X,
+            CATEGORY
+    );
+
     private ModKeyMappings() {}
 }

@@ -306,6 +306,9 @@ public final class CloudtrapController {
             return;
         }
         TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
+        if (toVehicle && data.isGestaltMode()) {
+            return;
+        }
         if (data.isVehicleMode() == toVehicle) {
             return;
         }

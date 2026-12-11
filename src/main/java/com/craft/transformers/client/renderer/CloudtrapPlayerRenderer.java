@@ -99,7 +99,8 @@ public final class CloudtrapPlayerRenderer {
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
-        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        float entityScale = player.getScale();
+        poseStack.scale(-entityScale, -entityScale, entityScale);
         float liftY = type.isJet() ? progress * 0.55F : progress * 0.05F;
         poseStack.translate(0.0F, -1.501F + liftY, 0.0F);
 

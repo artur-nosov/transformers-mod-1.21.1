@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ERE",
+    "ASA",
+    "TBT"
+  ],
+  "key": {
+    "E": {
+      "item": "transformers:energon_cube"
+    },
+    "R": {
+      "item": "transformers:red_energon_cube"
+    },
+    "A": {
+      "item": "transformers:advanced_circuit"
+    },
+    "S": {
+      "item": "transformers:singularity"
+    },
+    "T": {
+      "item": "transformers:transformium_alloy"
+    },
+    "B": {
+      "item": "transformers:block_of_transformium_alloy"
+    }
+  },
+  "result": {
+    "id": "transformers:enigma_of_combination",
+    "count": 1
+  }
+}

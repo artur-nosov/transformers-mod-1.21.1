@@ -147,6 +147,7 @@ public final class ClientEvents {
             event.register(ModKeyMappings.FIRE_MISSILE);
             event.register(ModKeyMappings.STEALTH_FORCE);
             event.register(ModKeyMappings.ULTIMATE_ABILITY);
+            event.register(ModKeyMappings.GESTALT_COMBINE);
         }
 
         @SubscribeEvent
@@ -258,6 +259,11 @@ public final class ClientEvents {
                 }
             }
 
+            // Gestalt Combine / Separate hotkey (X)
+            while (ModKeyMappings.GESTALT_COMBINE.consumeClick()) {
+                PacketDistributor.sendToServer(new PlayerTransformPayload(PlayerTransformPayload.ACTION_TOGGLE_GESTALT, true));
+            }
+
             // Robot-mode Jetpack (Cloudtrap/Warden) OR Stealth Force Ground Jump (Subwoofer/Vurp)
             boolean jetpacking = hasFullSet
                     && mc.options.keyJump.isDown()
@@ -302,6 +308,10 @@ public final class ClientEvents {
             float progress = data.getTransformProgress(1.0F);
             if (progress > 0.05F) {
                 event.setDistance(event.getDistance() + progress * 2.2F);
+            }
+            float gp = data.getGestaltProgress(1.0F);
+            if (gp > 0.01F) {
+                event.setDistance(event.getDistance() + gp * 9.5F);
             }
         }
 

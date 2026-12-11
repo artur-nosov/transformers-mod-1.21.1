@@ -379,5 +379,17 @@
   "message.transformers.beacon.locked": "Координати зафіксовано [%s, %s, %s]! Капсула входить в атмосферу!",
   "message.transformers.pod.incoming": "У небі помічено падіння Кібертронської капсули-метеорита!",
   "message.transformers.pod.landed": "Кібертронська капсула впала в координатах [%s, %s, %s]!",
-  "message.transformers.pod.landed_with_transformer": "Кібертронська капсула впала в [%s, %s, %s] — усередині живий трансформер!"
+  "message.transformers.pod.landed_with_transformer": "Кібертронська капсула впала в [%s, %s, %s] — усередині живий трансформер!",
+  "item.transformers.gestalt_core": "Ядро Гештальта",
+  "item.transformers.enigma_of_combination": "Загадка Комбінації",
+  "tooltip.transformers.gestalt_core": "Об'єднання в Omega Primus (потрібен повний костюм + каністра EmB або Енерго-колона)",
+  "tooltip.transformers.enigma_of_combination": "Давня реліквія Кібертрону: злиття трансформерів у Omega Primus",
+  "key.transformers.gestalt_combine": "Злиття / Роз'єднання Гештальта",
+  "message.transformers.gestalt.combined": "OMEGA PRIMUS АКТИВОВАНО!",
+  "message.transformers.gestalt.separated": "Гештальт роз'єднався у звичайну форму",
+  "message.transformers.gestalt.need_suit": "Одягніть повний костюм трансформера для злиття в Omega Primus!",
+  "message.transformers.gestalt.need_item": "Майте при собі Ядро Гештальта або Загадку Комбінації!",
+  "message.transformers.gestalt.no_space": "Замало вільного простору зверху (потрібно 8 блоків висоти)!",
+  "message.transformers.gestalt.need_energy": "Потрібно мінімум 100 EmB у каністрах або Енерго-колона поруч!",
+  "message.transformers.gestalt.out_of_energy": "Енергон вичерпано — Гештальт роз'єднується!"
 }
