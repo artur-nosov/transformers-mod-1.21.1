@@ -114,6 +114,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
         // ===== HEAD (Purge Helmet + Silver Face + Green Visor + 3-Prong Gold Crown) =====
         head = part(U_DARK, V_DARK, 0.0F, -10.2F, 0.0F);
         head.addBox(-2.2F, -4.0F, -2.2F, 4, 4, 4);
+        torso.addChild(head);
 
         LegacyModelRenderer cheekR = part(U_DARK, V_DARK, -2.0F, -2.0F, -1.5F);
         cheekR.addBox(-0.6F, -1.5F, -1.0F, 1, 3, 3);
@@ -154,6 +155,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
         rightArm = part(U_GREY, V_GREY, -7.8F, -8.0F, 0.0F);
         rightArm.addBox(-2.2F, -1.5F, -2.2F, 4, 3, 4); // silver shoulder block
         setRotateAngle(rightArm, 0.0F, 0.0F, 0.08F);
+        torso.addChild(rightArm);
 
         LegacyModelRenderer shoulderTrimR = part(U_RED, V_RED, -2.3F, 0.8F, 0.0F);
         shoulderTrimR.addBox(-0.6F, -0.6F, -2.3F, 4, 1, 5);
@@ -211,6 +213,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
         leftArm = part(U_DARK, V_DARK, 7.8F, -8.0F, 0.0F);
         leftArm.addBox(-1.8F, -2.2F, -2.3F, 4, 4, 5); // angular stealth shoulder pod
         setRotateAngle(leftArm, 0.0F, 0.0F, -0.10F);
+        torso.addChild(leftArm);
 
         LegacyModelRenderer shoulderAngleL = part(U_DARK, V_DARK, 1.5F, -1.0F, 0.0F);
         shoulderAngleL.addBox(-1.0F, -1.8F, -2.1F, 3, 4, 4);
@@ -257,6 +260,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
         // ===== RIGHT LEG (Blue Sports-Car/Truck Limb + Cyan Windshield + Yellow/Red Accents) =====
         rightLeg = part(U_DARK, V_DARK, -3.3F, 1.5F, 0.0F);
         rightLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 5, 3);
+        pelvis.addChild(rightLeg);
 
         LegacyModelRenderer thighPlateR = part(U_TAN, V_TAN, -0.4F, 0.3F, 0.0F);
         thighPlateR.addBox(-1.8F, 0.0F, -2.0F, 3, 4, 4);
@@ -302,6 +306,7 @@ public class OmegaPrimusModel extends LegacyModelBase {
         // ===== LEFT LEG (Silver-Grey Heavy Armored Limb + Olive Green Knee + Charcoal Foot) =====
         leftLeg = part(U_DARK, V_DARK, 3.3F, 1.5F, 0.0F);
         leftLeg.addBox(-1.6F, 0.0F, -1.6F, 3, 5, 3);
+        pelvis.addChild(leftLeg);
 
         LegacyModelRenderer thighPlateL = part(U_TAN, V_TAN, 0.4F, 0.3F, 0.0F);
         thighPlateL.addBox(-1.2F, 0.0F, -2.0F, 3, 4, 4);
