@@ -25,6 +25,9 @@ public record GroundBridgeActionPayload(
     public static final int ACTION_CYCLE_DIR = 1;
     public static final int ACTION_CYCLE_DIM = 2;
     public static final int ACTION_SET_COORDS = 3;
+    public static final int ACTION_SAVE_BOOKMARK = 4;
+    public static final int ACTION_LOAD_BOOKMARK = 5;
+    public static final int ACTION_CLEAR_BOOKMARK = 6;
 
     public static final Type<GroundBridgeActionPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "ground_bridge_action"));
@@ -55,6 +58,18 @@ public record GroundBridgeActionPayload(
         return new GroundBridgeActionPayload(pos, ACTION_SET_COORDS, x, y, z);
     }
 
+    public static GroundBridgeActionPayload saveBookmark(GlobalPos pos, int slot) {
+        return new GroundBridgeActionPayload(pos, ACTION_SAVE_BOOKMARK, slot, 0, 0);
+    }
+
+    public static GroundBridgeActionPayload loadBookmark(GlobalPos pos, int slot) {
+        return new GroundBridgeActionPayload(pos, ACTION_LOAD_BOOKMARK, slot, 0, 0);
+    }
+
+    public static GroundBridgeActionPayload clearBookmark(GlobalPos pos, int slot) {
+        return new GroundBridgeActionPayload(pos, ACTION_CLEAR_BOOKMARK, slot, 0, 0);
+    }
+
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
@@ -75,6 +90,9 @@ public record GroundBridgeActionPayload(
                 case ACTION_CYCLE_DIR -> panel.cycleExitDirection();
                 case ACTION_CYCLE_DIM -> panel.cycleDimension(payload.x());
                 case ACTION_SET_COORDS -> panel.setTargetCoordinates(payload.x(), payload.y(), payload.z());
+                case ACTION_SAVE_BOOKMARK -> panel.saveBookmark(payload.x());
+                case ACTION_LOAD_BOOKMARK -> panel.loadBookmark(payload.x());
+                case ACTION_CLEAR_BOOKMARK -> panel.clearBookmark(payload.x());
             }
         });
     }

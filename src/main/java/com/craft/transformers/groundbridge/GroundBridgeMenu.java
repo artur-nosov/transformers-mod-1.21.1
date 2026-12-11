@@ -3,6 +3,7 @@ package com.craft.transformers.groundbridge;
 import com.craft.transformers.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 public class GroundBridgeMenu extends AbstractContainerMenu {
-    private static final int DATA_COUNT = 12;
+    private static final int DATA_COUNT = 13;
 
     private final GlobalPos panelPos;
     private final Container container;
@@ -28,6 +29,7 @@ public class GroundBridgeMenu extends AbstractContainerMenu {
     @Nullable
     private final GroundBridgeControlPanelBlockEntity serverPanel;
     private ResourceLocation clientDimId = Level.OVERWORLD.location();
+    private final GlobalPos[] clientBookmarks = new GlobalPos[GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT];
 
     // Client constructor (via IMenuTypeExtension)
     public GroundBridgeMenu(int containerId, Inventory playerInv, RegistryFriendlyByteBuf extraData) {
@@ -54,6 +56,16 @@ public class GroundBridgeMenu extends AbstractContainerMenu {
         this.data.set(7, active ? 1 : 0);
         this.data.set(8, energy);
         this.data.set(9, err);
+        int mask = 0;
+        for (int i = 0; i < GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT; i++) {
+            boolean present = extraData.readBoolean();
+            if (present) {
+                clientBookmarks[i] = GlobalPos.STREAM_CODEC.decode(extraData);
+                extraData.readInt(); // direction preserved server-side
+                mask |= (1 << i);
+            }
+        }
+        this.data.set(12, mask);
     }
 
     // Server constructor
@@ -133,6 +145,7 @@ public class GroundBridgeMenu extends AbstractContainerMenu {
                     case 11 -> (panel.hasUpgrade(DataCoreType.SPACE_BRIDGE) ? 1 : 0)
                             | (panel.hasUpgrade(DataCoreType.LEVELER) ? 2 : 0)
                             | (panel.hasUpgrade(DataCoreType.RANGE) ? 4 : 0);
+                    case 12 -> panel.getBookmarkMask();
                     default -> 0;
                 };
             }
@@ -212,6 +225,37 @@ public class GroundBridgeMenu extends AbstractContainerMenu {
 
     public boolean hasLevelerUpgrade() {
         return (data.get(11) & 2) != 0;
+    }
+
+    public ResourceKey<Level> getCurrentDimensionKey() {
+        return switch (data.get(10)) {
+            case 0 -> Level.OVERWORLD;
+            case 1 -> Level.NETHER;
+            case 2 -> Level.END;
+            default -> ResourceKey.create(Registries.DIMENSION, clientDimId);
+        };
+    }
+
+    @Nullable
+    public GlobalPos getBookmark(int slot) {
+        if (slot < 0 || slot >= GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT) return null;
+        if (serverPanel != null) return serverPanel.getBookmark(slot);
+        return clientBookmarks[slot];
+    }
+
+    public boolean hasBookmark(int slot) {
+        if (slot < 0 || slot >= GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT) return false;
+        return (data.get(12) & (1 << slot)) != 0 || getBookmark(slot) != null;
+    }
+
+    public void setClientBookmark(int slot, @Nullable GlobalPos pos) {
+        if (slot >= 0 && slot < GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT) {
+            clientBookmarks[slot] = pos;
+            int mask = data.get(12);
+            if (pos != null) mask |= (1 << slot);
+            else mask &= ~(1 << slot);
+            data.set(12, mask);
+        }
     }
 
     public GlobalPos getPanelPos() {

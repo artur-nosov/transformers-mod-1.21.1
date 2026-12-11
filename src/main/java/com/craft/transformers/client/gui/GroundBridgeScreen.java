@@ -8,6 +8,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -23,6 +25,9 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
     private Button dirBtn;
     private Button activateBtn;
     private Button deactivateBtn;
+    private final Button[] bmLoadBtns = new Button[GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT];
+    private final Button[] bmSaveBtns = new Button[GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT];
+    private final Button[] bmClearBtns = new Button[GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT];
 
     private int lastSyncedX = Integer.MIN_VALUE;
     private int lastSyncedY = Integer.MIN_VALUE;
@@ -79,6 +84,42 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
                 PacketDistributor.sendToServer(GroundBridgeActionPayload.toggleLever(menu.getPanelPos()));
             }
         }).bounds(x + 74, y + 56, 38, 18).build());
+
+        for (int i = 0; i < GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT; i++) {
+            final int slot = i;
+            int rowY = y + 16 + i * 19;
+            bmLoadBtns[i] = this.addRenderableWidget(Button.builder(Component.literal("#" + (i + 1)), b -> {
+                PacketDistributor.sendToServer(GroundBridgeActionPayload.loadBookmark(menu.getPanelPos(), slot));
+                GlobalPos bm = menu.getBookmark(slot);
+                if (bm != null && !menu.isLeverActive()) {
+                    lastSyncedX = bm.pos().getX();
+                    lastSyncedY = bm.pos().getY();
+                    lastSyncedZ = bm.pos().getZ();
+                    xBox.setValue(Integer.toString(lastSyncedX));
+                    yBox.setValue(Integer.toString(lastSyncedY));
+                    zBox.setValue(Integer.toString(lastSyncedZ));
+                }
+            }).bounds(x - 72, rowY, 36, 16).build());
+
+            bmSaveBtns[i] = this.addRenderableWidget(Button.builder(Component.literal("S"), b -> {
+                commitCoordEditsIfChanged();
+                PacketDistributor.sendToServer(GroundBridgeActionPayload.saveBookmark(menu.getPanelPos(), slot));
+                Integer px = parseOrNull(xBox.getValue());
+                Integer py = parseOrNull(yBox.getValue());
+                Integer pz = parseOrNull(zBox.getValue());
+                BlockPos target = new BlockPos(
+                        px != null ? px : menu.getTargetX(),
+                        py != null ? py : menu.getTargetY(),
+                        pz != null ? pz : menu.getTargetZ()
+                );
+                menu.setClientBookmark(slot, GlobalPos.of(menu.getCurrentDimensionKey(), target));
+            }).bounds(x - 34, rowY, 14, 16).build());
+
+            bmClearBtns[i] = this.addRenderableWidget(Button.builder(Component.literal("X"), b -> {
+                PacketDistributor.sendToServer(GroundBridgeActionPayload.clearBookmark(menu.getPanelPos(), slot));
+                menu.setClientBookmark(slot, null);
+            }).bounds(x - 18, rowY, 12, 16).build());
+        }
 
         refreshWidgetStates();
     }
@@ -150,6 +191,14 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
 
         activateBtn.active = !active && menu.getActiveError() == GroundBridgeError.NONE;
         deactivateBtn.active = active;
+
+        for (int i = 0; i < GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT; i++) {
+            boolean saved = menu.hasBookmark(i);
+            bmLoadBtns[i].active = !active && saved;
+            bmLoadBtns[i].setMessage(Component.literal((saved ? "* #" : "#") + (i + 1)));
+            bmSaveBtns[i].active = true;
+            bmClearBtns[i].active = saved;
+        }
     }
 
     @Override
@@ -182,6 +231,14 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
             drawSlotFrame(g, x + 7 + col * 18, y + 149, 0xFF3A424D);
         }
 
+        // Left-side Bookmarks Panel
+        int bmX = x - 76;
+        int bmY = y;
+        int bmW = 72;
+        int bmH = 114;
+        g.fill(bmX, bmY, bmX + bmW, bmY + bmH, 0xEE181C22);
+        g.renderOutline(bmX, bmY, bmW, bmH, 0xFF3E8E7E);
+
         // Right-side vertical Energon bar
         int barX = x + imageWidth + 4;
         int barY = y + 4;
@@ -203,6 +260,7 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawString(this.font, Component.translatable("ground_bridge.bookmarks"), -70, 5, 0x5FEEEE, false);
         g.drawString(this.font, this.title, 8, 4, 0x5FEEEE, false);
 
         // Dimension name centered between < and >
@@ -250,6 +308,25 @@ public class GroundBridgeScreen extends AbstractContainerScreen<GroundBridgeMenu
             g.renderTooltip(this.font, Component.literal(
                     "Energon: " + menu.getEnergy() + " / " + GroundBridgeControlPanelBlockEntity.MAX_ENERGY + " EmB"
             ), mouseX, mouseY);
+        }
+
+        // Bookmark button tooltips
+        for (int i = 0; i < GroundBridgeControlPanelBlockEntity.BOOKMARK_COUNT; i++) {
+            int rowY = this.topPos + 16 + i * 19;
+            if (mouseY >= rowY && mouseY < rowY + 16) {
+                if (mouseX >= this.leftPos - 72 && mouseX < this.leftPos - 36) {
+                    GlobalPos bm = menu.getBookmark(i);
+                    Component tip = bm != null
+                            ? Component.translatable("ground_bridge.bookmark.saved",
+                                    bm.dimension().location().getPath(), bm.pos().getX(), bm.pos().getY(), bm.pos().getZ())
+                            : Component.translatable("ground_bridge.bookmark.empty");
+                    g.renderTooltip(this.font, tip, mouseX, mouseY);
+                } else if (mouseX >= this.leftPos - 34 && mouseX < this.leftPos - 20) {
+                    g.renderTooltip(this.font, Component.translatable("ground_bridge.bookmark.save_hint", i + 1), mouseX, mouseY);
+                } else if (mouseX >= this.leftPos - 18 && mouseX < this.leftPos - 6) {
+                    g.renderTooltip(this.font, Component.translatable("ground_bridge.bookmark.clear_hint", i + 1), mouseX, mouseY);
+                }
+            }
         }
 
         this.renderTooltip(g, mouseX, mouseY);

@@ -200,6 +200,11 @@
   "ground_bridge.error.not_enough_energy": "Не вистачає Енергону! Покладіть кристали або куби енергону.",
   "ground_bridge.error.out_of_bounds": "Висота Y виходить за межі світу!",
   "ground_bridge.error.cross_dim_locked": "Для міжвимірного переходу потрібне Ядро Космічного мосту!",
+  "ground_bridge.bookmarks": "Закладки",
+  "ground_bridge.bookmark.empty": "Порожньо — натисніть [S] для збереження",
+  "ground_bridge.bookmark.saved": "Точка [%s]: %s, %s, %s",
+  "ground_bridge.bookmark.save_hint": "Зберегти поточні координати в слот #%s",
+  "ground_bridge.bookmark.clear_hint": "Очистити закладку #%s",
 
   "csd.tooltip.empty": "Shift + ПКМ по блоку — зберегти координати",
   "csd.tooltip.coords": "Точка: %s [%s, %s, %s]",

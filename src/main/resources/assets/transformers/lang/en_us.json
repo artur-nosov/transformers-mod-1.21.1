@@ -200,6 +200,11 @@
   "ground_bridge.error.not_enough_energy": "Not enough Energon! Insert Energon Shards/Cubes.",
   "ground_bridge.error.out_of_bounds": "Destination Y out of world bounds!",
   "ground_bridge.error.cross_dim_locked": "Space Bridge Core required for cross-dimension travel!",
+  "ground_bridge.bookmarks": "Bookmarks",
+  "ground_bridge.bookmark.empty": "Empty slot — click [S] to save current coords",
+  "ground_bridge.bookmark.saved": "Saved [%s]: %s, %s, %s",
+  "ground_bridge.bookmark.save_hint": "Save current coordinates to slot #%s",
+  "ground_bridge.bookmark.clear_hint": "Clear bookmark #%s",
 
   "csd.tooltip.empty": "Shift + Right-Click a block to store coordinates",
   "csd.tooltip.coords": "Target: %s [%s, %s, %s]",

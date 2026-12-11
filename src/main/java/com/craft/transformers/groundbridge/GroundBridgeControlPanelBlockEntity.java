@@ -46,6 +46,10 @@ public class GroundBridgeControlPanelBlockEntity extends BlockEntity implements 
     public static final int SLOT_CORE_2 = 2;
     public static final int SLOT_CORE_3 = 3;
     public static final int CONTAINER_SIZE = 4;
+    public static final int BOOKMARK_COUNT = 5;
+
+    private final GlobalPos[] bookmarks = new GlobalPos[BOOKMARK_COUNT];
+    private final int[] bookmarkDirs = new int[BOOKMARK_COUNT];
 
     private final SimpleContainer inventory = new SimpleContainer(CONTAINER_SIZE) {
         @Override
@@ -452,7 +456,60 @@ public class GroundBridgeControlPanelBlockEntity extends BlockEntity implements 
             buf.writeBoolean(leverActive);
             buf.writeInt(energy);
             buf.writeInt(activeError.ordinal());
+            for (int i = 0; i < BOOKMARK_COUNT; i++) {
+                GlobalPos bm = bookmarks[i];
+                buf.writeBoolean(bm != null);
+                if (bm != null) {
+                    GlobalPos.STREAM_CODEC.encode(buf, bm);
+                    buf.writeInt(bookmarkDirs[i]);
+                }
+            }
         });
+    }
+
+    @Nullable
+    public GlobalPos getBookmark(int slot) {
+        return (slot >= 0 && slot < BOOKMARK_COUNT) ? bookmarks[slot] : null;
+    }
+
+    public int getBookmarkDir(int slot) {
+        return (slot >= 0 && slot < BOOKMARK_COUNT) ? bookmarkDirs[slot] : 0;
+    }
+
+    public int getBookmarkMask() {
+        int mask = 0;
+        for (int i = 0; i < BOOKMARK_COUNT; i++) {
+            if (bookmarks[i] != null) mask |= (1 << i);
+        }
+        return mask;
+    }
+
+    public void saveBookmark(int slot) {
+        if (slot < 0 || slot >= BOOKMARK_COUNT) return;
+        bookmarks[slot] = GlobalPos.of(destDimension, targetPos);
+        bookmarkDirs[slot] = exitDirectionIndex;
+        setChanged();
+        syncToClients();
+    }
+
+    public void loadBookmark(int slot) {
+        if (leverActive || slot < 0 || slot >= BOOKMARK_COUNT) return;
+        GlobalPos bm = bookmarks[slot];
+        if (bm == null) return;
+        this.targetPos = bm.pos();
+        this.destDimension = bm.dimension();
+        this.exitDirectionIndex = Math.floorMod(bookmarkDirs[slot], 4);
+        updateSwitchVisualsFromCoords();
+        setChanged();
+        syncToClients();
+    }
+
+    public void clearBookmark(int slot) {
+        if (slot < 0 || slot >= BOOKMARK_COUNT) return;
+        bookmarks[slot] = null;
+        bookmarkDirs[slot] = 0;
+        setChanged();
+        syncToClients();
     }
 
     public void syncToClients() {
@@ -577,6 +634,19 @@ public class GroundBridgeControlPanelBlockEntity extends BlockEntity implements 
             items.set(i, inventory.getItem(i));
         }
         ContainerHelper.saveAllItems(tag, items, registries);
+        CompoundTag bmTag = new CompoundTag();
+        for (int i = 0; i < BOOKMARK_COUNT; i++) {
+            if (bookmarks[i] != null) {
+                CompoundTag entry = new CompoundTag();
+                entry.putInt("X", bookmarks[i].pos().getX());
+                entry.putInt("Y", bookmarks[i].pos().getY());
+                entry.putInt("Z", bookmarks[i].pos().getZ());
+                entry.putString("Dim", bookmarks[i].dimension().location().toString());
+                entry.putInt("Dir", bookmarkDirs[i]);
+                bmTag.put("B" + i, entry);
+            }
+        }
+        tag.put("Bookmarks", bmTag);
     }
 
     @Override
@@ -603,6 +673,20 @@ public class GroundBridgeControlPanelBlockEntity extends BlockEntity implements 
             inventory.setItem(i, items.get(i));
         }
         updateSwitchVisualsFromCoords();
+        CompoundTag bmTag = tag.getCompound("Bookmarks");
+        for (int i = 0; i < BOOKMARK_COUNT; i++) {
+            String key = "B" + i;
+            if (bmTag.contains(key)) {
+                CompoundTag entry = bmTag.getCompound(key);
+                ResourceLocation dLoc = ResourceLocation.tryParse(entry.getString("Dim"));
+                ResourceKey<Level> dKey = dLoc != null ? ResourceKey.create(Registries.DIMENSION, dLoc) : Level.OVERWORLD;
+                bookmarks[i] = GlobalPos.of(dKey, new BlockPos(entry.getInt("X"), entry.getInt("Y"), entry.getInt("Z")));
+                bookmarkDirs[i] = entry.getInt("Dir");
+            } else {
+                bookmarks[i] = null;
+                bookmarkDirs[i] = 0;
+            }
+        }
     }
 
     @Override
