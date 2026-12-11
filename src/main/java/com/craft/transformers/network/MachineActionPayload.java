@@ -1,6 +1,7 @@
 package com.craft.transformers.network;
 
 import com.craft.transformers.TransformersMod;
+import com.craft.transformers.assembly.AssemblyTableMenu;
 import com.craft.transformers.energy.EnergyColumnBlockEntity;
 import com.craft.transformers.energy.IsoCondenserBlockEntity;
 import com.craft.transformers.registry.ModDataComponents;
@@ -32,6 +33,8 @@ public record MachineActionPayload(BlockPos pos, int action, int v1, int v2) imp
     public static final int ACTION_DISPLAY_REINFORCE = 4;
     public static final int ACTION_ENERGY_CYCLE_REDSTONE = 5;
     public static final int ACTION_ENERGY_CYCLE_TARGET = 6;
+    public static final int ACTION_ASSEMBLY_FILL_RECIPE = 7;
+    public static final int ACTION_ASSEMBLY_CLEAR_GRID = 8;
 
     public static final Type<MachineActionPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "machine_action"));
@@ -55,6 +58,16 @@ public record MachineActionPayload(BlockPos pos, int action, int v1, int v2) imp
             Level level = player.level();
             if (!level.isLoaded(payload.pos()) || player.distanceToSqr(payload.pos().getCenter()) > 100.0) {
                 return;
+            }
+            if (player.containerMenu instanceof AssemblyTableMenu assemblyMenu
+                    && assemblyMenu.getBlockPos().equals(payload.pos())) {
+                if (payload.action() == ACTION_ASSEMBLY_FILL_RECIPE) {
+                    assemblyMenu.autoFillRecipe(player, payload.v1(), payload.v2() != 0);
+                    return;
+                } else if (payload.action() == ACTION_ASSEMBLY_CLEAR_GRID) {
+                    assemblyMenu.clearGridToPlayer(player);
+                    return;
+                }
             }
             BlockEntity be = level.getBlockEntity(payload.pos());
 

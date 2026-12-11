@@ -4,6 +4,7 @@ import com.craft.transformers.registry.ModBlocks;
 import com.craft.transformers.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,8 +13,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class AssemblyTableMenu extends AbstractContainerMenu {
@@ -179,5 +185,133 @@ public class AssemblyTableMenu extends AbstractContainerMenu {
                         && player.distanceToSqr(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) <= 64.0,
                 true
         );
+    }
+
+    public BlockPos getBlockPos() {
+        return pos;
+    }
+
+    public void clearGridToPlayer(Player player) {
+        for (int i = 0; i < 25; i++) {
+            ItemStack s = craftMatrix.getItem(i);
+            if (!s.isEmpty()) {
+                player.getInventory().add(s);
+                craftMatrix.setItem(i, s.isEmpty() ? ItemStack.EMPTY : s);
+            }
+        }
+        slotsChanged(craftMatrix);
+        broadcastChanges();
+    }
+
+    public void autoFillRecipe(ServerPlayer player, int recipeIndex, boolean fillMax) {
+        List<AssemblyTableRecipes.AssemblyRecipe> all = AssemblyTableRecipes.getAllRecipes();
+        if (recipeIndex < 0 || recipeIndex >= all.size()) return;
+
+        clearGridToPlayer(player);
+        AssemblyTableRecipes.AssemblyRecipe recipe = all.get(recipeIndex);
+
+        Map<Integer, ItemStack> targets = new LinkedHashMap<>();
+        List<ItemStack> dyes = recipe.getRequiredDyes();
+        for (int d = 0; d < dyes.size() && d < AssemblyTableRecipes.DYE_SLOTS.length; d++) {
+            ItemStack dyeReq = dyes.get(d);
+            if (!dyeReq.isEmpty()) {
+                targets.put(AssemblyTableRecipes.DYE_SLOTS[d], dyeReq);
+            }
+        }
+        ItemStack[] grid = recipe.getFullGrid25();
+        for (int i = 0; i < 25; i++) {
+            if (i == 0 || i == 4 || i == 20 || i == 24) continue;
+            if (!grid[i].isEmpty()) {
+                targets.put(i, grid[i]);
+            }
+        }
+
+        if (fillMax && !player.getAbilities().instabuild && hasInventoryForPass(player, targets)) {
+            for (int iter = 0; iter < 64; iter++) {
+                if (!canFitOnePass(targets) || !hasInventoryForPass(player, targets)) break;
+                for (Map.Entry<Integer, ItemStack> e : targets.entrySet()) {
+                    int idx = e.getKey();
+                    ItemStack req = e.getValue();
+                    int got = pullFromInventory(player, req.getItem(), req.getCount());
+                    if (got > 0) {
+                        placeIntoMatrix(idx, req.getItem(), got);
+                    }
+                }
+            }
+        } else {
+            for (Map.Entry<Integer, ItemStack> e : targets.entrySet()) {
+                int idx = e.getKey();
+                ItemStack req = e.getValue();
+                if (!canFitSingleSlot(idx, req)) continue;
+                int got = pullFromInventory(player, req.getItem(), req.getCount());
+                if (got < req.getCount() && player.getAbilities().instabuild) {
+                    got = req.getCount();
+                }
+                if (got > 0) {
+                    placeIntoMatrix(idx, req.getItem(), got);
+                }
+            }
+        }
+
+        slotsChanged(craftMatrix);
+        broadcastChanges();
+    }
+
+    private boolean canFitSingleSlot(int idx, ItemStack req) {
+        ItemStack cur = craftMatrix.getItem(idx);
+        return cur.isEmpty() || (ItemStack.isSameItemSameComponents(cur, req) && cur.getCount() + req.getCount() <= req.getMaxStackSize());
+    }
+
+    private boolean canFitOnePass(Map<Integer, ItemStack> targets) {
+        for (Map.Entry<Integer, ItemStack> e : targets.entrySet()) {
+            if (!canFitSingleSlot(e.getKey(), e.getValue())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean hasInventoryForPass(Player player, Map<Integer, ItemStack> targets) {
+        Map<Item, Integer> needed = new HashMap<>();
+        for (ItemStack req : targets.values()) {
+            needed.merge(req.getItem(), req.getCount(), Integer::sum);
+        }
+        Map<Item, Integer> available = new HashMap<>();
+        for (ItemStack s : player.getInventory().items) {
+            if (!s.isEmpty() && needed.containsKey(s.getItem())) {
+                available.merge(s.getItem(), s.getCount(), Integer::sum);
+            }
+        }
+        for (Map.Entry<Item, Integer> e : needed.entrySet()) {
+            if (available.getOrDefault(e.getKey(), 0) < e.getValue()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int pullFromInventory(Player player, Item item, int needed) {
+        int remaining = needed;
+        for (int i = 0; i < player.getInventory().items.size() && remaining > 0; i++) {
+            ItemStack s = player.getInventory().items.get(i);
+            if (!s.isEmpty() && s.is(item)) {
+                int take = Math.min(remaining, s.getCount());
+                s.shrink(take);
+                remaining -= take;
+                if (s.isEmpty()) {
+                    player.getInventory().items.set(i, ItemStack.EMPTY);
+                }
+            }
+        }
+        return needed - remaining;
+    }
+
+    private void placeIntoMatrix(int idx, Item item, int count) {
+        ItemStack cur = craftMatrix.getItem(idx);
+        if (cur.isEmpty()) {
+            craftMatrix.setItem(idx, new ItemStack(item, count));
+        } else {
+            cur.grow(count);
+        }
     }
 }

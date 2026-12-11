@@ -10,6 +10,7 @@ A faithful port of the classic Minecraft 1.7.10 **Transformers Mod** to **Minecr
   2. Unique active ultimate abilities for all 6 Transformer suits (`#5`)
   3. Energon Suit Overcharge from Energy Columns & Power Canisters (`#4`)
   4. Cybertronian Protoform Pod meteors & Orbital Beacon (`#3`)
+  5. Interactive 5x5 Assembly Table Recipe Guide with search, craftability filter & auto-fill (`#1`)
 
 ## Classic Features (`main` / `v1.0-classic`)
 
