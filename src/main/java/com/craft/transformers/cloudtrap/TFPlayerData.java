@@ -28,6 +28,12 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     private int abilityCooldown = 0;
     private int abilityMaxCooldown = 200;
 
+    public static final int OVERCHARGE_NONE = 0;
+    public static final int OVERCHARGE_CANISTER = 1;
+    public static final int OVERCHARGE_COLUMN = 2;
+    private int overchargeTicks = 0;
+    private int overchargeSource = OVERCHARGE_NONE;
+
     public float getTransformProgress(float partialTick) {
         return Mth.clamp(Mth.lerp(partialTick, prevTransformTicks, transformTicks) / (float) MAX_TRANSFORM_TICKS, 0.0F, 1.0F);
     }
@@ -61,6 +67,13 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
 
         if (abilityCooldown > 0) {
             abilityCooldown--;
+        }
+
+        if (overchargeTicks > 0) {
+            overchargeTicks--;
+            if (overchargeTicks == 0) {
+                overchargeSource = OVERCHARGE_NONE;
+            }
         }
 
         if (shootCooldown > 0) {
@@ -112,6 +125,14 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     public int getAbilityMaxCooldown() { return abilityMaxCooldown; }
     public void setAbilityMaxCooldown(int maxCd) { this.abilityMaxCooldown = Math.max(1, maxCd); }
 
+    public boolean isOvercharged() { return overchargeTicks > 0; }
+    public int getOverchargeTicks() { return overchargeTicks; }
+    public int getOverchargeSource() { return overchargeSource; }
+    public void setOvercharge(int ticks, int source) {
+        this.overchargeTicks = Math.max(0, ticks);
+        this.overchargeSource = this.overchargeTicks > 0 ? source : OVERCHARGE_NONE;
+    }
+
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
@@ -123,6 +144,8 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         tag.putBoolean("StealthForce", stealthForce);
         tag.putInt("AbilityCooldown", abilityCooldown);
         tag.putInt("AbilityMaxCooldown", abilityMaxCooldown);
+        tag.putInt("OverchargeTicks", overchargeTicks);
+        tag.putInt("OverchargeSource", overchargeSource);
         return tag;
     }
 
@@ -139,5 +162,7 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         this.stealthForce = tag.getBoolean("StealthForce");
         this.abilityCooldown = tag.getInt("AbilityCooldown");
         this.abilityMaxCooldown = tag.contains("AbilityMaxCooldown") ? Math.max(1, tag.getInt("AbilityMaxCooldown")) : 200;
+        this.overchargeTicks = Math.max(0, tag.getInt("OverchargeTicks"));
+        this.overchargeSource = this.overchargeTicks > 0 ? tag.getInt("OverchargeSource") : OVERCHARGE_NONE;
     }
 }

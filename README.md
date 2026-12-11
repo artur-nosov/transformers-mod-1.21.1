@@ -8,6 +8,7 @@ A faithful port of the classic Minecraft 1.7.10 **Transformers Mod** to **Minecr
 - **`custom-features`**: Builds on top of `main` with custom gameplay enhancements as separate commits:
   1. Ground Bridge coordinate bookmarks (`#6`)
   2. Unique active ultimate abilities for all 6 Transformer suits (`#5`)
+  3. Energon Suit Overcharge from Energy Columns & Power Canisters (`#4`)
 
 ## Classic Features (`main` / `v1.0-classic`)
 

@@ -267,6 +267,7 @@
 
   "tooltip.transformers.power_canister.stored": "Stored Energy: %s / %s EmB",
   "tooltip.transformers.power_canister.hint": "Right-click machines to charge; Shift+Right-click Energy Column to draw",
+  "tooltip.transformers.power_canister.overcharge_hint": "Carry with a full suit for Energon Overcharge (auto-repair & boost)",
   "tooltip.transformers.display_vehicle": "Place on a Display Pedestal to showcase a 3D miniature",
 
   "advancement.transformers.root.title": "Cybertronian Awakening",
@@ -356,5 +357,9 @@
   "message.transformers.ultimate.purge": "Seismic Fortress activated!",
   "message.transformers.ultimate.subwoofer": "360 Bass Pulse activated!",
   "message.transformers.ultimate.vurp": "Optical Cloak engaged!",
-  "message.transformers.ultimate.warden": "Orbital Energon Strike!"
+  "message.transformers.ultimate.warden": "Orbital Energon Strike!",
+  "hud.transformers.overcharge": "OVERCHARGE",
+  "hud.transformers.overcharge.column": "BASE COLUMN",
+  "message.transformers.overcharge.on": "Energon Suit Overcharge Online!",
+  "message.transformers.overcharge.off": "Energon Suit Overcharge Offline"
 }

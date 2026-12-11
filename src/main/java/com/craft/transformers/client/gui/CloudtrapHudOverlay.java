@@ -2,6 +2,7 @@ package com.craft.transformers.client.gui;
 
 import com.craft.transformers.TransformersMod;
 import com.craft.transformers.cloudtrap.TFPlayerData;
+import com.craft.transformers.energy.PowerCanisterItem;
 import com.craft.transformers.registry.ModAttachments;
 import com.craft.transformers.registry.ModItems;
 import com.craft.transformers.transformer.TransformerArmorItem;
@@ -59,6 +60,7 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
         float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
         TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
         float progress = data.getTransformProgress(partialTick);
+        boolean overcharged = data.isOvercharged();
         Font font = mc.font;
 
         if (progress > 0.01F) {
@@ -72,7 +74,10 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
             g.fill(x, 4, x + 202, 16, 0x66000000);
             int nitroW = Math.round(nitro * 200.0F);
             if (nitroW > 0) {
-                g.fill(x + 1, 5, x + 1 + nitroW, 15, 0x9900E5FF);
+                g.fill(x + 1, 5, x + 1 + nitroW, 15, overcharged ? 0xCC33FFFF : 0x9900E5FF);
+            }
+            if (overcharged) {
+                g.renderOutline(x, 4, 202, 12, 0xCC00E5FF);
             }
             String nitroLabel = Component.translatable("stats.transformers.nitro").getString();
             g.drawCenteredString(font, nitroLabel, x + 101, 6, 0xFFFFFF);
@@ -102,7 +107,7 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
             if (cd > 0) {
                 int barW = Math.max(0, 50 - cd * 2);
                 g.fill(x + 110, yShots + 2, x + 162, yShots + 14, 0x55000000);
-                g.fill(x + 111, yShots + 3, x + 111 + barW, yShots + 13, 0x88FF4444);
+                g.fill(x + 111, yShots + 3, x + 111 + barW, yShots + 13, overcharged ? 0xAA00E5FF : 0x88FF4444);
             }
 
             if (type.hasStealthForce() && data.isStealthForce()) {
@@ -116,6 +121,39 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
             g.fill(6, 6, 118, 20, 0x66000000);
             g.renderOutline(6, 6, 112, 14, 0xAAFF8822);
             g.drawString(font, "JETPACK ACTIVE", 14, 9, 0xFFCC44, true);
+        }
+
+        // Bottom-left Overcharge status bar (above Ultimate bar)
+        if (overcharged) {
+            int ox = 6;
+            int oy = g.guiHeight() - 44;
+            int ow = 148;
+            int oh = 16;
+            int borderColor = ((player.tickCount / 10) % 2 == 0) ? 0xFF00E5FF : 0xFF5FEEEE;
+            g.fill(ox, oy, ox + ow, oy + oh, 0x88081822);
+            g.renderOutline(ox, oy, ow, oh, borderColor);
+
+            String ocLabel = Component.translatable("hud.transformers.overcharge").getString();
+            g.drawString(font, ">> " + ocLabel, ox + 5, oy + 4, 0x5FEEEE, true);
+
+            String srcStr;
+            if (data.getOverchargeSource() == TFPlayerData.OVERCHARGE_COLUMN) {
+                srcStr = Component.translatable("hud.transformers.overcharge.column").getString();
+            } else {
+                int total = 0;
+                for (ItemStack s : player.getInventory().items) {
+                    if (s.getItem() instanceof PowerCanisterItem) {
+                        total += PowerCanisterItem.getStored(s);
+                    }
+                }
+                ItemStack offhand = player.getOffhandItem();
+                if (offhand.getItem() instanceof PowerCanisterItem) {
+                    total += PowerCanisterItem.getStored(offhand);
+                }
+                srcStr = total >= 1000 ? String.format("%.1fk EmB", total / 1000.0F) : total + " EmB";
+            }
+            int srcW = font.width(srcStr);
+            g.drawString(font, srcStr, ox + ow - srcW - 5, oy + 4, 0x5FEEEE, true);
         }
 
         // Bottom-left Ultimate Ability status & cooldown bar [R]

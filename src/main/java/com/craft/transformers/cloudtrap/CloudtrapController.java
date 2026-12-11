@@ -1,5 +1,6 @@
 package com.craft.transformers.cloudtrap;
 
+import com.craft.transformers.energy.PowerCanisterItem;
 import com.craft.transformers.network.SyncPlayerTFStatePayload;
 import com.craft.transformers.registry.ModAttachments;
 import com.craft.transformers.registry.ModDataComponents;
@@ -52,13 +53,15 @@ public final class CloudtrapController {
         TransformerType type = TransformerArmorItem.getFullSetType(player);
         boolean fullSet = type != null;
         int prevTicks = data.getTransformTicks();
+        boolean wasOvercharged = data.isOvercharged();
 
-        if (!fullSet && (data.isVehicleMode() || data.getTransformTicks() > 0 || data.isJetpacking() || data.isStealthForce())) {
+        if (!fullSet && (data.isVehicleMode() || data.getTransformTicks() > 0 || data.isJetpacking() || data.isStealthForce() || data.isOvercharged())) {
             data.setVehicleMode(false);
             data.setStealthForce(false);
             data.setTransformTicks(0);
             data.setJetpacking(false);
             data.setForwardKmph(0.0);
+            data.setOvercharge(0, TFPlayerData.OVERCHARGE_NONE);
             player.refreshDimensions();
             syncIfServer(player, data);
         }
@@ -73,6 +76,22 @@ public final class CloudtrapController {
 
         if (!fullSet) {
             return;
+        }
+
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            if (player.tickCount % 10 == 0
+                    && (data.getOverchargeSource() != TFPlayerData.OVERCHARGE_COLUMN || data.getOverchargeTicks() <= 10)) {
+                tickCanisterOvercharge(serverPlayer, data);
+            }
+            if (wasOvercharged && !data.isOvercharged()) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.25F, 1.2F);
+                serverPlayer.displayClientMessage(
+                        Component.translatable("message.transformers.overcharge.off").withStyle(ChatFormatting.GRAY),
+                        true
+                );
+                syncIfServer(player, data);
+            }
         }
 
         if (type.getFallDamageMultiplier() <= 0.0F) {
@@ -92,7 +111,7 @@ public final class CloudtrapController {
             }
         } else {
             // Robot / Mid-Transform Mode: Jetpack, High Jump & Cushion Thrusters
-            data.setNitro(data.getNitro() + 0.004F);
+            data.setNitro(data.getNitro() + (data.isOvercharged() ? 0.008F : 0.004F));
             data.setForwardKmph(0.0);
 
             if (!level.isClientSide && type.hasHighJump() && progress < 0.5F) {
@@ -138,10 +157,10 @@ public final class CloudtrapController {
 
         if (boosting) {
             if (!player.getAbilities().instabuild) {
-                data.setNitro(data.getNitro() - 0.005F);
+                data.setNitro(data.getNitro() - (data.isOvercharged() ? 0.0035F : 0.005F));
             }
         } else {
-            data.setNitro(data.getNitro() + 0.0035F);
+            data.setNitro(data.getNitro() + (data.isOvercharged() ? 0.007F : 0.0035F));
         }
 
         double blocksPerTick = kmph / 72.0; // exact 1000 / 3600 / 20
@@ -179,10 +198,10 @@ public final class CloudtrapController {
 
         if (boosting && Math.abs(inputForward) > 0.05F) {
             if (!player.getAbilities().instabuild) {
-                data.setNitro(data.getNitro() - 0.004F);
+                data.setNitro(data.getNitro() - (data.isOvercharged() ? 0.0028F : 0.004F));
             }
         } else {
-            data.setNitro(data.getNitro() + 0.0035F);
+            data.setNitro(data.getNitro() + (data.isOvercharged() ? 0.007F : 0.0035F));
         }
 
         if (Math.abs(inputForward) > 0.05F || kmph > 0.5) {
@@ -349,6 +368,9 @@ public final class CloudtrapController {
             case PURGE, VURP -> 280;
             case WARDEN -> 360;
         };
+        if (data.isOvercharged() && !player.getAbilities().instabuild) {
+            cooldown = Math.max(40, Math.round(cooldown * 0.75F));
+        }
 
         Vec3 look = player.getLookAngle().normalize();
         switch (type) {
@@ -524,8 +546,80 @@ public final class CloudtrapController {
             case ENERGON_LASER -> remaining <= 0 ? 25 : 2;
             case MISSILE -> remaining <= 0 ? 25 : 5;
         };
+        if (data.isOvercharged()) {
+            cd = Math.max(1, Math.round(cd * 0.65F));
+        }
         data.setShootCooldown(cd);
         syncIfServer(player, data);
+    }
+
+    public static void applyOverchargePulse(ServerPlayer player, int ticks, int source) {
+        TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
+        boolean wasActive = data.isOvercharged();
+        int prevSource = data.getOverchargeSource();
+        int prevTicks = data.getOverchargeTicks();
+        data.setOvercharge(Math.max(data.getOverchargeTicks(), ticks), source);
+
+        if (!wasActive) {
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.35F, 1.5F);
+            player.displayClientMessage(
+                    Component.translatable("message.transformers.overcharge.on").withStyle(ChatFormatting.AQUA),
+                    true
+            );
+        }
+        if (!wasActive || prevSource != source || prevTicks <= 15) {
+            syncIfServer(player, data);
+        }
+    }
+
+    private static void tickCanisterOvercharge(ServerPlayer player, TFPlayerData data) {
+        ItemStack canister = ItemStack.EMPTY;
+        for (ItemStack s : player.getInventory().items) {
+            if (s.getItem() instanceof PowerCanisterItem && PowerCanisterItem.getStored(s) > 0) {
+                canister = s;
+                break;
+            }
+        }
+        if (canister.isEmpty()) {
+            ItemStack offhand = player.getOffhandItem();
+            if (offhand.getItem() instanceof PowerCanisterItem && PowerCanisterItem.getStored(offhand) > 0) {
+                canister = offhand;
+            }
+        }
+        if (canister.isEmpty()) return;
+
+        int drain = 2;
+        if (data.isNitroBoosting() || data.isJetpacking() || data.getShootCooldown() > 0 || data.getAbilityCooldown() > 0) {
+            drain += 6;
+        }
+        if (!player.getAbilities().instabuild) {
+            int stored = PowerCanisterItem.getStored(canister);
+            PowerCanisterItem.setStored(canister, stored - Math.min(stored, drain));
+        }
+
+        if (player.tickCount % 20 == 0) {
+            for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                ItemStack armor = player.getItemBySlot(slot);
+                if (armor.getItem() instanceof TransformerArmorItem && armor.isDamaged()) {
+                    int storedNow = PowerCanisterItem.getStored(canister);
+                    if (player.getAbilities().instabuild || storedNow >= 15) {
+                        if (!player.getAbilities().instabuild) {
+                            PowerCanisterItem.setStored(canister, storedNow - 15);
+                        }
+                        armor.setDamageValue(armor.getDamageValue() - 1);
+                        if (player.level() instanceof ServerLevel sl) {
+                            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                                    player.getX(), player.getY() + 1.0, player.getZ(),
+                                    3, 0.4, 0.5, 0.4, 0.05);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        applyOverchargePulse(player, 25, TFPlayerData.OVERCHARGE_CANISTER);
     }
 
     private static boolean consumeItem(Player player, Item target) {

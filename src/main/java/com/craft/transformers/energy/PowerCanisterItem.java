@@ -104,5 +104,7 @@ public class PowerCanisterItem extends Item {
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("tooltip.transformers.power_canister.hint")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.transformers.power_canister.overcharge_hint")
+                .withStyle(ChatFormatting.DARK_AQUA));
     }
 }

@@ -1,9 +1,13 @@
 package com.craft.transformers.energy;
 
+import com.craft.transformers.cloudtrap.CloudtrapController;
+import com.craft.transformers.cloudtrap.TFPlayerData;
 import com.craft.transformers.groundbridge.GroundBridgeControlPanelBlockEntity;
 import com.craft.transformers.registry.ModBlockEntities;
+import com.craft.transformers.transformer.TransformerArmorItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongTag;
@@ -12,7 +16,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -21,6 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -50,6 +58,7 @@ public class EnergyColumnBlockEntity extends BlockEntity implements IEnergonRece
     private int candidateCount = 0;
     private final List<BlockPos> activeTargets = new ArrayList<>();
     private int scanCooldown = 0;
+    private int overchargePulseTick = 0;
 
     public EnergyColumnBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_COLUMN.get(), pos, state);
@@ -140,6 +149,58 @@ public class EnergyColumnBlockEntity extends BlockEntity implements IEnergonRece
                     if (sent > 0) setChanged();
                     if (energy <= 0) break;
                 }
+            }
+        }
+
+        if (canTransmit && energy > 0 && ++overchargePulseTick >= 10) {
+            overchargePulseTick = 0;
+            List<ServerPlayer> nearby = level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(RANGE));
+            Vec3 center = Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0);
+            for (ServerPlayer sp : nearby) {
+                if (sp.distanceToSqr(center) > (double) RANGE * RANGE) continue;
+                if (TransformerArmorItem.getFullSetType(sp) == null) continue;
+
+                // Wireless Power Canister top-up
+                ItemStack canisterToCharge = ItemStack.EMPTY;
+                for (ItemStack st : sp.getInventory().items) {
+                    if (st.getItem() instanceof PowerCanisterItem pci && PowerCanisterItem.getStored(st) < pci.getCapacity()) {
+                        canisterToCharge = st;
+                        break;
+                    }
+                }
+                if (canisterToCharge.isEmpty()) {
+                    ItemStack offhand = sp.getOffhandItem();
+                    if (offhand.getItem() instanceof PowerCanisterItem pci && PowerCanisterItem.getStored(offhand) < pci.getCapacity()) {
+                        canisterToCharge = offhand;
+                    }
+                }
+                if (!canisterToCharge.isEmpty() && energy > 0) {
+                    PowerCanisterItem pci = (PowerCanisterItem) canisterToCharge.getItem();
+                    int stored = PowerCanisterItem.getStored(canisterToCharge);
+                    int move = Math.min(100, Math.min(energy, pci.getCapacity() - stored));
+                    if (move > 0) {
+                        PowerCanisterItem.setStored(canisterToCharge, stored + move);
+                        energy -= move;
+                    }
+                }
+
+                // Wireless Armor Repair
+                for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                    ItemStack armor = sp.getItemBySlot(slot);
+                    if (armor.getItem() instanceof TransformerArmorItem && armor.isDamaged() && energy >= 15) {
+                        armor.setDamageValue(armor.getDamageValue() - 1);
+                        energy -= 15;
+                    }
+                }
+
+                // Overcharge Upkeep
+                energy -= Math.min(energy, 5);
+                CloudtrapController.applyOverchargePulse(sp, 30, TFPlayerData.OVERCHARGE_COLUMN);
+                if (level instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, sp.getX(), sp.getY() + 1.0, sp.getZ(), 3, 0.4, 0.5, 0.4, 0.05);
+                }
+                setChanged();
+                if (energy <= 0) break;
             }
         }
 

@@ -23,7 +23,9 @@ public record SyncPlayerTFStatePayload(
         int shotsLeft,
         int shootCooldown,
         int abilityCooldown,
-        int abilityMaxCooldown
+        int abilityMaxCooldown,
+        int overchargeTicks,
+        int overchargeSource
 ) implements CustomPacketPayload {
 
     public static final Type<SyncPlayerTFStatePayload> TYPE = new Type<>(
@@ -43,6 +45,8 @@ public record SyncPlayerTFStatePayload(
                             ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf)
                     );
                 }
@@ -59,6 +63,8 @@ public record SyncPlayerTFStatePayload(
                     ByteBufCodecs.VAR_INT.encode(buf, val.shootCooldown());
                     ByteBufCodecs.VAR_INT.encode(buf, val.abilityCooldown());
                     ByteBufCodecs.VAR_INT.encode(buf, val.abilityMaxCooldown());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.overchargeTicks());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.overchargeSource());
                 }
             };
 
@@ -73,7 +79,9 @@ public record SyncPlayerTFStatePayload(
                 data.getShotsLeft(),
                 data.getShootCooldown(),
                 data.getAbilityCooldown(),
-                data.getAbilityMaxCooldown()
+                data.getAbilityMaxCooldown(),
+                data.getOverchargeTicks(),
+                data.getOverchargeSource()
         );
     }
 
@@ -102,6 +110,7 @@ public record SyncPlayerTFStatePayload(
                 data.setShootCooldown(payload.shootCooldown());
                 data.setAbilityCooldown(payload.abilityCooldown());
                 data.setAbilityMaxCooldown(payload.abilityMaxCooldown());
+                data.setOvercharge(payload.overchargeTicks(), payload.overchargeSource());
                 if (modeChanged) {
                     target.refreshDimensions();
                 }
