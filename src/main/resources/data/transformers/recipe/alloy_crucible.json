@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IFI", "IUI", "IRI"],
+  "key": { "R": { "item": "minecraft:redstone" }, "F": { "item": "minecraft:furnace" }, "I": { "item": "minecraft:iron_ingot" }, "U": { "item": "minecraft:cauldron" } },
+  "result": { "id": "transformers:alloy_crucible", "count": 1 }
+}

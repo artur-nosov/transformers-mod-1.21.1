@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "transformers:block/ground_bridge_frame",
+    "top": "transformers:block/ground_bridge_frame_center"
+  }
+}

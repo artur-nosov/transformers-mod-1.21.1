@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:purge_head"
+                        },
+                        {
+                            "item":  "transformers:purge_torso"
+                        },
+                        {
+                            "item":  "transformers:purge_legs"
+                        },
+                        {
+                            "item":  "transformers:purge_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_purge",
+                   "count":  1
+               }
+}

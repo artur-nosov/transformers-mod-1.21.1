@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" R ", " W ", "R R"],
+  "key": { "R": { "item": "transformers:refined_flux_alloy" }, "W": { "tag": "minecraft:planks" } },
+  "result": { "id": "transformers:refined_alloy_wire", "count": 3 }
+}

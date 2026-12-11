@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "transformers:block_of_crude_flux_alloy" }],
+  "result": { "id": "transformers:crude_flux_alloy", "count": 9 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["T", "T", "T"],
+  "key": { "T": { "item": "transformers:transformium_alloy" } },
+  "result": { "id": "transformers:transformium_alloy_rod", "count": 1 }
+}

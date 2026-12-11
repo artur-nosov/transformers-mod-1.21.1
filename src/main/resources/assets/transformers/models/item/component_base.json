@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "transformers:item/component_base"
+                 },
+    "parent":  "minecraft:item/generated"
+}

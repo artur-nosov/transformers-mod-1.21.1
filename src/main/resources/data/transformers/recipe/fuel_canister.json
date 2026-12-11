@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["L", "B", "L"],
+  "key": { "B": { "item": "minecraft:bucket" }, "L": { "item": "transformers:canister_lid" } },
+  "result": { "id": "transformers:fuel_canister", "count": 1 }
+}

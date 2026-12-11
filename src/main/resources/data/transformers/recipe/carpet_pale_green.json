@@ -1,0 +1,15 @@
+{
+    "key":  {
+                "W":  {
+                          "item":  "transformers:wool_pale_green"
+                      }
+            },
+    "pattern":  [
+                    "WW"
+                ],
+    "result":  {
+                   "id":  "transformers:carpet_pale_green",
+                   "count":  3
+               },
+    "type":  "minecraft:crafting_shaped"
+}

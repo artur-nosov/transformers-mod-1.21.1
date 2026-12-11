@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:cloudtrap_head"
+                        },
+                        {
+                            "item":  "transformers:cloudtrap_torso"
+                        },
+                        {
+                            "item":  "transformers:cloudtrap_legs"
+                        },
+                        {
+                            "item":  "transformers:cloudtrap_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_cloudtrap",
+                   "count":  1
+               }
+}

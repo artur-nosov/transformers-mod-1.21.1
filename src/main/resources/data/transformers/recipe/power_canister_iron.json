@@ -1,0 +1,26 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "ILI",
+                    "ECE",
+                    "III"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "transformers:basic_circuit"
+                      },
+                "L":  {
+                          "item":  "transformers:canister_lid"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      },
+                "E":  {
+                          "item":  "transformers:energon_alloy"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:power_canister_iron",
+                   "count":  1
+               }
+}

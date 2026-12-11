@@ -1,0 +1,35 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:space_bridge_core"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.space_bridge.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.space_bridge.desc"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:ground_bridge",
+    "criteria":  {
+                     "got_core":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "transformers:space_bridge_core"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "requirements":  [
+                         [
+                             "got_core"
+                         ]
+                     ]
+}

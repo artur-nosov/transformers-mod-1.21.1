@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "wool":  "transformers:block/wool_beige"
+                 },
+    "parent":  "minecraft:block/carpet"
+}

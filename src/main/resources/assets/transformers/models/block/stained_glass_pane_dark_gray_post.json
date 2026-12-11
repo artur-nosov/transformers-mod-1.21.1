@@ -1,0 +1,8 @@
+{
+    "render_type":  "minecraft:translucent",
+    "parent":  "minecraft:block/template_glass_pane_post",
+    "textures":  {
+                     "edge":  "transformers:block/stained_glass_pane_top_dark_gray",
+                     "pane":  "transformers:block/stained_glass_dark_gray"
+                 }
+}

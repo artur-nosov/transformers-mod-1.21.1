@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "transformers:block/cosmic_rust_core"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

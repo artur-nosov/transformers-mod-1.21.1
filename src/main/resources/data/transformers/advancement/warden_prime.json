@@ -1,0 +1,74 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:warden_head"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.warden_prime.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.warden_prime.desc"
+                                    },
+                    "frame":  "challenge",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:cloudtrap",
+    "criteria":  {
+                     "l":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:warden_legs"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "t":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:warden_torso"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "f":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:warden_feet"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "h":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:warden_head"
+                                                                }
+                                                            ]
+                                              }
+                           }
+                 },
+    "requirements":  [
+                         [
+                             "l"
+                         ],
+                         [
+                             "t"
+                         ],
+                         [
+                             "f"
+                         ],
+                         [
+                             "h"
+                         ]
+                     ]
+}

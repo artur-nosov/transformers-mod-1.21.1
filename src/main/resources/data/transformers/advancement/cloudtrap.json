@@ -1,0 +1,74 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:cloudtrap_head"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.cloudtrap.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.cloudtrap.desc"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:first_suit",
+    "criteria":  {
+                     "l":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:cloudtrap_legs"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "t":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:cloudtrap_torso"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "f":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:cloudtrap_feet"
+                                                                }
+                                                            ]
+                                              }
+                           },
+                     "h":  {
+                               "trigger":  "minecraft:inventory_changed",
+                               "conditions":  {
+                                                  "items":  [
+                                                                {
+                                                                    "items":  "transformers:cloudtrap_head"
+                                                                }
+                                                            ]
+                                              }
+                           }
+                 },
+    "requirements":  [
+                         [
+                             "l"
+                         ],
+                         [
+                             "t"
+                         ],
+                         [
+                             "f"
+                         ],
+                         [
+                             "h"
+                         ]
+                     ]
+}

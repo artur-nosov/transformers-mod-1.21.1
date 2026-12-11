@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "transformers:block/stained_hardened_clay_pale_green"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

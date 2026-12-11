@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["###", "###", "###"],
+  "key": { "#": { "item": "transformers:crude_flux_alloy_nugget" } },
+  "result": { "id": "transformers:crude_flux_alloy", "count": 1 }
+}

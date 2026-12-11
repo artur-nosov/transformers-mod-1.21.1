@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "DDD",
+                    "DPD",
+                    "DCD"
+                ],
+    "key":  {
+                "D":  {
+                          "item":  "minecraft:diamond"
+                      },
+                "P":  {
+                          "item":  "transformers:power_canister_gold"
+                      },
+                "C":  {
+                          "item":  "transformers:advanced_circuit"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:power_canister_diamond",
+                   "count":  1
+               }
+}

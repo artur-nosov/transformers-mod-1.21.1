@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["P P", " P ", "P P"],
+  "key": { "P": { "item": "transformers:iron_pole" } },
+  "result": { "id": "transformers:iron_support", "count": 1 }
+}

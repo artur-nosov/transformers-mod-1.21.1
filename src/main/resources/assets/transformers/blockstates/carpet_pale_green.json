@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "transformers:block/carpet_pale_green"
+                          }
+                 }
+}

@@ -1,0 +1,20 @@
+{
+    "key":  {
+                "D":  {
+                          "item":  "transformers:beige_dye"
+                      },
+                "T":  {
+                          "item":  "minecraft:terracotta"
+                      }
+            },
+    "pattern":  [
+                    "TTT",
+                    "TDT",
+                    "TTT"
+                ],
+    "result":  {
+                   "id":  "transformers:stained_hardened_clay_beige",
+                   "count":  8
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "transformers:transformium_alloy" }],
+  "result": { "id": "transformers:transformium_alloy_nugget", "count": 9 }
+}

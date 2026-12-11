@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IIT"],
+  "key": { "T": { "item": "minecraft:gunpowder" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:tank_shell", "count": 4 }
+}

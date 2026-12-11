@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:warden_head"
+                        },
+                        {
+                            "item":  "transformers:warden_torso"
+                        },
+                        {
+                            "item":  "transformers:warden_legs"
+                        },
+                        {
+                            "item":  "transformers:warden_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_warden",
+                   "count":  1
+               }
+}

@@ -1,0 +1,35 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:ground_bridge_control_panel"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.ground_bridge.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.ground_bridge.desc"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:energon_network",
+    "criteria":  {
+                     "got_panel":  {
+                                       "trigger":  "minecraft:inventory_changed",
+                                       "conditions":  {
+                                                          "items":  [
+                                                                        {
+                                                                            "items":  "transformers:ground_bridge_control_panel"
+                                                                        }
+                                                                    ]
+                                                      }
+                                   }
+                 },
+    "requirements":  [
+                         [
+                             "got_panel"
+                         ]
+                     ]
+}

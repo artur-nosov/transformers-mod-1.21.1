@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "active=false":  {
+                                          "model":  "transformers:block/energy_port_off"
+                                      },
+                     "active=true":  {
+                                         "model":  "transformers:block/energy_port_on"
+                                     }
+                 }
+}

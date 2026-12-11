@@ -1,0 +1,7 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "transformers:block/red_energon_crystal" }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "transformers:block/wool_pale_green"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

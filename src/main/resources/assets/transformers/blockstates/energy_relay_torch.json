@@ -1,0 +1,22 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "transformers:block/energy_relay_torch"
+                                      },
+                     "facing=east":  {
+                                         "model":  "transformers:block/energy_relay_torch"
+                                     },
+                     "facing=south":  {
+                                          "model":  "transformers:block/energy_relay_torch"
+                                      },
+                     "facing=up":  {
+                                       "model":  "transformers:block/energy_relay_torch"
+                                   },
+                     "facing=west":  {
+                                         "model":  "transformers:block/energy_relay_torch"
+                                     },
+                     "facing=down":  {
+                                         "model":  "transformers:block/energy_relay_torch"
+                                     }
+                 }
+}

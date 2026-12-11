@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "transformers:block/display_pedestal", "y": 0 },
+    "facing=south": { "model": "transformers:block/display_pedestal", "y": 180 },
+    "facing=west": { "model": "transformers:block/display_pedestal", "y": 270 },
+    "facing=east": { "model": "transformers:block/display_pedestal", "y": 90 }
+  }
+}

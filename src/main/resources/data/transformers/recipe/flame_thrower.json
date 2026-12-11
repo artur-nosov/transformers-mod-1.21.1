@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["CT ", "BET", " IC"],
+  "key": { "C": { "item": "transformers:energon_crystal_shard" }, "E": { "item": "transformers:energon_crystal" }, "T": { "item": "transformers:transformium_fragment" }, "B": { "item": "minecraft:iron_block" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:flame_thrower", "count": 1 }
+}

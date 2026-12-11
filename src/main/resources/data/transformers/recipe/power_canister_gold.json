@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "GGG",
+                    "GPG",
+                    "GCG"
+                ],
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "P":  {
+                          "item":  "transformers:power_canister_iron"
+                      },
+                "C":  {
+                          "item":  "transformers:improved_circuit"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:power_canister_gold",
+                   "count":  1
+               }
+}

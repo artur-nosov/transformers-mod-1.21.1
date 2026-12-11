@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "transformers:block/energon_cube" }
+  }
+}

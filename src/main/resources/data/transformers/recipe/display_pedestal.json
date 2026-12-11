@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" T ", "BPB"],
+  "key": { "T": { "item": "minecraft:stone" }, "P": { "item": "minecraft:stone_bricks" }, "B": { "item": "minecraft:cobblestone" } },
+  "result": { "id": "transformers:display_pedestal", "count": 2 }
+}

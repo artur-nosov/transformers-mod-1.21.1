@@ -1,0 +1,20 @@
+{
+    "key":  {
+                "D":  {
+                          "item":  "transformers:pale_green_dye"
+                      },
+                "T":  {
+                          "item":  "minecraft:terracotta"
+                      }
+            },
+    "pattern":  [
+                    "TTT",
+                    "TDT",
+                    "TTT"
+                ],
+    "result":  {
+                   "id":  "transformers:stained_hardened_clay_pale_green",
+                   "count":  8
+               },
+    "type":  "minecraft:crafting_shaped"
+}

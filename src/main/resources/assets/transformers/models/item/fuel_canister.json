@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "transformers:item/fuel_canister"
+  },
+  "overrides": [
+    { "predicate": { "transformers:fill": 0.01 }, "model": "transformers:item/fuel_canister_level_0" },
+    { "predicate": { "transformers:fill": 0.20 }, "model": "transformers:item/fuel_canister_level_1" },
+    { "predicate": { "transformers:fill": 0.45 }, "model": "transformers:item/fuel_canister_level_2" },
+    { "predicate": { "transformers:fill": 0.70 }, "model": "transformers:item/fuel_canister_level_3" },
+    { "predicate": { "transformers:fill": 0.90 }, "model": "transformers:item/fuel_canister_level_4" }
+  ]
+}

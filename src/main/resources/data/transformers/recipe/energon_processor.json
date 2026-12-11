@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" I ", "2W2", "BFB"],
+  "key": { "2": { "item": "transformers:improved_circuit" }, "W": { "item": "transformers:refined_alloy_wire" }, "B": { "item": "minecraft:iron_block" }, "F": { "item": "transformers:fuel_canister" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:energon_processor", "count": 1 }
+}

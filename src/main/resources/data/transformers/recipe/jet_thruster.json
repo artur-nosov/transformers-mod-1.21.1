@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IIB", "XRJ", "IIB"],
+  "key": { "X": { "item": "minecraft:redstone_block" }, "J": { "item": "minecraft:iron_bars" }, "B": { "item": "minecraft:iron_block" }, "I": { "item": "minecraft:iron_ingot" }, "R": { "item": "minecraft:redstone" } },
+  "result": { "id": "transformers:jet_thruster", "count": 1 }
+}

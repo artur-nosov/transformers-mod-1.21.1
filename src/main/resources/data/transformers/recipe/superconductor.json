@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["WPW", "RPR", "WPW"],
+  "key": { "W": { "item": "transformers:refined_alloy_wire" }, "R": { "item": "minecraft:redstone" }, "P": { "item": "transformers:iron_pole" } },
+  "result": { "id": "transformers:superconductor", "count": 1 }
+}

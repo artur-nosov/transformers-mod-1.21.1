@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "transformers:refined_flux_alloy" }],
+  "result": { "id": "transformers:refined_flux_alloy_nugget", "count": 9 }
+}

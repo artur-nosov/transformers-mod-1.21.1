@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "transformers:item/ground_bridge_remote_off" },
+  "overrides": [
+    {
+      "predicate": { "transformers:bound": 1.0 },
+      "model": "transformers:item/ground_bridge_remote_on"
+    }
+  ]
+}

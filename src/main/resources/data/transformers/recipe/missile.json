@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["T  ", " I ", "  E"],
+  "key": { "E": { "item": "transformers:small_thruster" }, "T": { "item": "minecraft:tnt" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:missile", "count": 4 }
+}

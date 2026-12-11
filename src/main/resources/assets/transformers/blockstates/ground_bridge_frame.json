@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "formed=false,inverted=false": { "model": "transformers:block/ground_bridge_frame" },
+    "formed=false,inverted=true":  { "model": "transformers:block/ground_bridge_frame" },
+    "formed=true,inverted=false":  { "model": "transformers:block/ground_bridge_frame_center" },
+    "formed=true,inverted=true":   { "model": "transformers:block/ground_bridge_frame_center" }
+  }
+}

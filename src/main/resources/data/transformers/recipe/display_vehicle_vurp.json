@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:vurp_head"
+                        },
+                        {
+                            "item":  "transformers:vurp_torso"
+                        },
+                        {
+                            "item":  "transformers:vurp_legs"
+                        },
+                        {
+                            "item":  "transformers:vurp_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_vurp",
+                   "count":  1
+               }
+}

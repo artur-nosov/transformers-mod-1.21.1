@@ -1,0 +1,35 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:assembly_table"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.assembly_table.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.assembly_table.desc"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:alloy_crucible",
+    "criteria":  {
+                     "got_table":  {
+                                       "trigger":  "minecraft:inventory_changed",
+                                       "conditions":  {
+                                                          "items":  [
+                                                                        {
+                                                                            "items":  "transformers:assembly_table"
+                                                                        }
+                                                                    ]
+                                                      }
+                                   }
+                 },
+    "requirements":  [
+                         [
+                             "got_table"
+                         ]
+                     ]
+}

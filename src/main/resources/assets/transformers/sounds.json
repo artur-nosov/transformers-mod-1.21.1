@@ -1,0 +1,31 @@
+{
+  "transform_robot": {
+    "subtitle": "subtitles.transformers.transform_robot",
+    "sounds": ["transformers:transform_robot"]
+  },
+  "transform_vehicle": {
+    "subtitle": "subtitles.transformers.transform_vehicle",
+    "sounds": ["transformers:transform_vehicle"]
+  },
+  "transform_stealth": {
+    "subtitle": "subtitles.transformers.transform_stealth",
+    "sounds": ["transformers:transform_stealth"]
+  },
+  "transform_stealth_in": {
+    "subtitle": "subtitles.transformers.transform_stealth_in",
+    "sounds": ["transformers:transform_stealth_in"]
+  },
+  "tankfire": {
+    "subtitle": "subtitles.transformers.tankfire",
+    "sounds": ["transformers:tankfire"]
+  },
+  "car_engine": {
+    "sounds": [
+      "transformers:car1",
+      "transformers:car2",
+      "transformers:car3",
+      "transformers:car4",
+      "transformers:car5"
+    ]
+  }
+}

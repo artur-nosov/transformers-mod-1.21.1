@@ -1,0 +1,7 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "transformers:block/ground_bridge_teleporter" }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "DRD",
+                    "RSR",
+                    "DRD"
+                ],
+    "key":  {
+                "D":  {
+                          "item":  "transformers:energon_dust"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone"
+                      },
+                "S":  {
+                          "item":  "transformers:transformium_stone"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:cosmic_rust",
+                   "count":  1
+               }
+}

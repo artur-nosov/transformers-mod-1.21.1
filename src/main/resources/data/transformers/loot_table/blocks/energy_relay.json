@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "transformers:energy_relay",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "transformers:energy_relay",
+              "properties": { "part": "0" }
+            }
+          ]
+        }
+      ],
+      "conditions": [{ "condition": "minecraft:survives_explosion" }]
+    }
+  ]
+}

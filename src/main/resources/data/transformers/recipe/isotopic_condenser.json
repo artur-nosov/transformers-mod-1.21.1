@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["III", "RER", "ISI"],
+  "key": { "E": { "item": "transformers:energon_cube" }, "R": { "item": "minecraft:redstone" }, "S": { "item": "transformers:iron_support" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:isotopic_condenser", "count": 1 }
+}

@@ -1,0 +1,15 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:white_wool"
+                        },
+                        {
+                            "item":  "transformers:pale_brown_dye"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:wool_pale_brown",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

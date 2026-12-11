@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "transformers:block/wool_dark_gray"
+                          }
+                 }
+}

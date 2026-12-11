@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EEE", "2R2", "EWT"],
+  "key": { "2": { "item": "transformers:improved_circuit" }, "E": { "item": "transformers:energon_alloy" }, "R": { "item": "transformers:refined_flux_alloy" }, "W": { "item": "transformers:refined_alloy_wire" }, "T": { "item": "transformers:transformium_alloy" } },
+  "result": { "id": "transformers:advanced_circuit", "count": 1 }
+}

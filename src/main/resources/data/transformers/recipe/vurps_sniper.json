@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EI ", "CTG", "CIT"],
+  "key": { "C": { "item": "transformers:energon_crystal_shard" }, "E": { "item": "transformers:energon_crystal" }, "T": { "item": "transformers:transformium_fragment" }, "G": { "item": "minecraft:lime_stained_glass" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:vurps_sniper", "count": 1 }
+}

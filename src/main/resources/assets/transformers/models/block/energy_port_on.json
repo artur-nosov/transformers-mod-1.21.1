@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "transformers:block/energy_port_on"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

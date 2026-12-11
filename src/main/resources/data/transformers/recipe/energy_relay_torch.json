@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "O",
+                    "W",
+                    "S"
+                ],
+    "key":  {
+                "O":  {
+                          "item":  "transformers:transmission_orb"
+                      },
+                "W":  {
+                          "item":  "transformers:crude_alloy_wire"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:energy_relay_torch",
+                   "count":  2
+               }
+}

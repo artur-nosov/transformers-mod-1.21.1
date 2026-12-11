@@ -1,0 +1,121 @@
+package com.craft.transformers.client.gui;
+
+import com.craft.transformers.TransformersMod;
+import com.craft.transformers.cloudtrap.TFPlayerData;
+import com.craft.transformers.registry.ModAttachments;
+import com.craft.transformers.registry.ModItems;
+import com.craft.transformers.transformer.TransformerArmorItem;
+import com.craft.transformers.transformer.TransformerType;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Top-left sliding Transformers HUD overlay supporting all 5 Transformers.
+ */
+public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
+    public static final CloudtrapHudOverlay INSTANCE = new CloudtrapHudOverlay();
+    private static final ResourceLocation SNIPER_SCOPE_TEX =
+            ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "textures/misc/sniper_scope.png");
+    private ItemStack missileIcon;
+    private ItemStack shellIcon;
+    private ItemStack shardIcon;
+
+    private ItemStack getAmmoIcon(TransformerType type) {
+        return switch (type.getWeaponKind()) {
+            case TANK_SHELL -> shellIcon != null ? shellIcon : (shellIcon = new ItemStack(ModItems.TANK_SHELL.get()));
+            case ENERGON_LASER -> shardIcon != null ? shardIcon : (shardIcon = new ItemStack(ModItems.ENERGON_CRYSTAL_SHARD.get()));
+            case MISSILE -> missileIcon != null ? missileIcon : (missileIcon = new ItemStack(ModItems.MISSILE.get()));
+        };
+    }
+
+    @Override
+    public void render(GuiGraphics g, DeltaTracker deltaTracker) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.options.hideGui) return;
+
+        // Vurp's Sniper Scope Overlay (first-person while crouching)
+        if (player.getMainHandItem().is(ModItems.VURPS_SNIPER.get())
+                && player.isCrouching()
+                && mc.options.getCameraType().isFirstPerson()) {
+            int sw = g.guiWidth();
+            int sh = g.guiHeight();
+            RenderSystem.enableBlend();
+            g.blit(SNIPER_SCOPE_TEX, 0, 0, 0, 0, sw, sh, sw, sh);
+            RenderSystem.disableBlend();
+        }
+
+        TransformerType type = TransformerArmorItem.getFullSetType(player);
+        if (type == null) return;
+
+        float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
+        TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
+        float progress = data.getTransformProgress(partialTick);
+        Font font = mc.font;
+
+        if (progress > 0.01F) {
+            int slideOffset = Math.round((1.0F - progress) * 215.0F);
+            int x = 6 - slideOffset;
+
+            float nitro = data.getInterpolatedNitro(partialTick);
+            double kmph = data.getInterpolatedKmph(partialTick);
+
+            // Nitro Bar (Top)
+            g.fill(x, 4, x + 202, 16, 0x66000000);
+            int nitroW = Math.round(nitro * 200.0F);
+            if (nitroW > 0) {
+                g.fill(x + 1, 5, x + 1 + nitroW, 15, 0x9900E5FF);
+            }
+            String nitroLabel = Component.translatable("stats.transformers.nitro").getString();
+            g.drawCenteredString(font, nitroLabel, x + 101, 6, 0xFFFFFF);
+
+            // Speed Bar (Middle)
+            g.fill(x, 18, x + 202, 30, 0x66000000);
+            double maxKmph = Math.max(1.0, type.getNitroKmph());
+            int speedW = (int) Math.min(200, Math.round((kmph / maxKmph) * 200.0));
+            if (speedW > 0) {
+                g.fill(x + 1, 19, x + 1 + speedW, 29, 0x99FF3333);
+            }
+            String speedLabel = (int) Math.round(kmph) + " km/h";
+            g.drawCenteredString(font, speedLabel, x + 101, 20, 0xFFFFFF);
+
+            // Shots Left + Ammo icon (Bottom)
+            int yShots = 34;
+            g.fill(x, yShots, x + 16, yShots + 16, 0x55000000);
+            g.renderItem(getAmmoIcon(type), x, yShots);
+
+            int shotsLeft = data.getShotsLeft();
+            int textColor = shotsLeft > 0 ? 0xFFFFFF : 0xFF5555;
+            String shotsText = Component.translatable("stats.transformers.shots_left").getString() + ": " + shotsLeft;
+            g.drawString(font, shotsText, x + 20, yShots + 4, textColor, true);
+
+            // Reload bar
+            int cd = data.getShootCooldown();
+            if (cd > 0) {
+                int barW = Math.max(0, 50 - cd * 2);
+                g.fill(x + 110, yShots + 2, x + 162, yShots + 14, 0x55000000);
+                g.fill(x + 111, yShots + 3, x + 111 + barW, yShots + 13, 0x88FF4444);
+            }
+
+            if (type.hasStealthForce() && data.isStealthForce()) {
+                int bx = x + 6;
+                int by = yShots + 20;
+                g.fill(bx, by, bx + 104, by + 13, 0x77000000);
+                g.renderOutline(bx, by, 104, 13, 0xFF00E5FF);
+                g.drawCenteredString(font, "STEALTH FORCE", bx + 52, by + 2, 0x5FEEEE);
+            }
+        } else if (data.isJetpacking() && type.hasJetpack()) {
+            g.fill(6, 6, 118, 20, 0x66000000);
+            g.renderOutline(6, 6, 112, 14, 0xAAFF8822);
+            g.drawString(font, "JETPACK ACTIVE", 14, 9, 0xFFCC44, true);
+        }
+    }
+}

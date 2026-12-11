@@ -1,0 +1,10 @@
+{
+    "replace":  false,
+    "values":  [
+                   "transformers:wool_dark_red",
+                   "transformers:wool_beige",
+                   "transformers:wool_dark_gray",
+                   "transformers:wool_pale_green",
+                   "transformers:wool_pale_brown"
+               ]
+}

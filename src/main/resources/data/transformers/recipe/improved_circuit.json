@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EEE", "1F1", "EWG"],
+  "key": { "G": { "item": "minecraft:gold_ingot" }, "E": { "item": "transformers:energon_alloy" }, "F": { "item": "transformers:focusing_crystal" }, "W": { "item": "transformers:refined_alloy_wire" }, "1": { "item": "transformers:basic_circuit" } },
+  "result": { "id": "transformers:improved_circuit", "count": 1 }
+}

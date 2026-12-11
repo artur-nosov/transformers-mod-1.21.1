@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": { "item": "transformers:transformium_ore" },
+  "result": { "id": "transformers:transformium_fragment", "count": 1 },
+  "experience": 1.0,
+  "cookingtime": 100
+}

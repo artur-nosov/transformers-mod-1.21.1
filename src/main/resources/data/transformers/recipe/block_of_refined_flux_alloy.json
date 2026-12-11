@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["###", "###", "###"],
+  "key": { "#": { "item": "transformers:refined_flux_alloy" } },
+  "result": { "id": "transformers:block_of_refined_flux_alloy", "count": 1 }
+}

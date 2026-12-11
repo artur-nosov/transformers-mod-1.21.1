@@ -1,0 +1,10 @@
+{
+    "replace":  false,
+    "values":  [
+                   "transformers:carpet_dark_red",
+                   "transformers:carpet_beige",
+                   "transformers:carpet_dark_gray",
+                   "transformers:carpet_pale_green",
+                   "transformers:carpet_pale_brown"
+               ]
+}

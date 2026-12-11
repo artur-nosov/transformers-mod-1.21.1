@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "transformers:ground_bridge_control_panel",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "transformers:ground_bridge_control_panel",
+              "properties": { "part": "left" }
+            }
+          ]
+        }
+      ],
+      "conditions": [{ "condition": "minecraft:survives_explosion" }]
+    }
+  ]
+}

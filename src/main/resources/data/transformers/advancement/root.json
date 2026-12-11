@@ -1,0 +1,35 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:transformium_fragment"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.root.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.root.desc"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false,
+                    "background":  "transformers:textures/block/transformium_stone.png"
+                },
+    "criteria":  {
+                     "got_transformium":  {
+                                              "trigger":  "minecraft:inventory_changed",
+                                              "conditions":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "items":  "transformers:transformium_fragment"
+                                                                               }
+                                                                           ]
+                                                             }
+                                          }
+                 },
+    "requirements":  [
+                         [
+                             "got_transformium"
+                         ]
+                     ]
+}

@@ -1,0 +1,20 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    " T ",
+                    "TCT",
+                    " T "
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "transformers:basic_circuit"
+                      },
+                "T":  {
+                          "item":  "transformers:transformium_alloy"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:component_base",
+                   "count":  2
+               }
+}

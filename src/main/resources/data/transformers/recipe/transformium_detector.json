@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IEI", "TRT", "DDD"],
+  "key": { "D": { "item": "minecraft:redstone" }, "E": { "item": "transformers:energon_crystal" }, "T": { "item": "transformers:transformium_fragment" }, "I": { "item": "minecraft:iron_ingot" }, "R": { "item": "minecraft:redstone_block" } },
+  "result": { "id": "transformers:transformium_detector", "count": 1 }
+}

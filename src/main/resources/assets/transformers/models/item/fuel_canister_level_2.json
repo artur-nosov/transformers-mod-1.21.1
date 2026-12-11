@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "transformers:item/fuel_canister",
+    "layer1": "transformers:item/fuel_canister_overlay_2"
+  }
+}

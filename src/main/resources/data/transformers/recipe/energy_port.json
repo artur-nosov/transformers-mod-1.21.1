@@ -1,0 +1,26 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "IRI",
+                    "ECE",
+                    "IRI"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "transformers:energy_converter"
+                      },
+                "E":  {
+                          "item":  "transformers:energon_alloy"
+                      },
+                "R":  {
+                          "item":  "minecraft:redstone"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:energy_port",
+                   "count":  1
+               }
+}

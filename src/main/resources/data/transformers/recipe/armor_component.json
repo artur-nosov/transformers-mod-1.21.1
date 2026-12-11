@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "ITI",
+                    "TCT",
+                    "ITI"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "transformers:component_base"
+                      },
+                "T":  {
+                          "item":  "transformers:transformium_alloy"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:armor_component",
+                   "count":  1
+               }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "minecraft:brown_dye" }, { "item": "minecraft:white_dye" }, { "item": "minecraft:gray_dye" }],
+  "result": { "id": "transformers:pale_brown_dye", "count": 3 }
+}

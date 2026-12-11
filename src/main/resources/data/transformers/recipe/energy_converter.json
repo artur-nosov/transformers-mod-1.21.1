@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["RTR", "E2E", "RTR"],
+  "key": { "T": { "item": "transformers:transformium_alloy" }, "E": { "item": "transformers:energon_dust" }, "R": { "item": "minecraft:redstone" }, "2": { "item": "transformers:improved_circuit" } },
+  "result": { "id": "transformers:energy_converter", "count": 1 }
+}

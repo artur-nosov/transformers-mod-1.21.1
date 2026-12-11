@@ -1,0 +1,18 @@
+{
+    "replace":  false,
+    "values":  [
+                   "transformers:transformium_ore",
+                   "transformers:block_of_transformium",
+                   "transformers:block_of_transformium_alloy",
+                   "transformers:block_of_crude_flux_alloy",
+                   "transformers:block_of_refined_flux_alloy",
+                   "transformers:alloy_crucible",
+                   "transformers:display_station",
+                   "transformers:transformium_seed",
+                   "transformers:block_of_energon_alloy",
+                   "transformers:assembly_table",
+                   "transformers:energon_ore",
+                   "transformers:energon_fluid_tank",
+                   "transformers:energy_port"
+               ]
+}

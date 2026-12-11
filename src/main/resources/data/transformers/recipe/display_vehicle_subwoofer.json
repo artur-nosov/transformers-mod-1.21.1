@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:subwoofer_head"
+                        },
+                        {
+                            "item":  "transformers:subwoofer_torso"
+                        },
+                        {
+                            "item":  "transformers:subwoofer_legs"
+                        },
+                        {
+                            "item":  "transformers:subwoofer_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_subwoofer",
+                   "count":  1
+               }
+}

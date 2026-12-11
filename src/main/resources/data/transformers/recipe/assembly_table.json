@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EEE", "WCW", "IBI"],
+  "key": { "C": { "item": "minecraft:crafting_table" }, "E": { "item": "transformers:energon_dust" }, "W": { "item": "transformers:crude_alloy_wire" }, "I": { "item": "minecraft:iron_ingot" }, "B": { "item": "minecraft:iron_block" } },
+  "result": { "id": "transformers:assembly_table", "count": 1 }
+}

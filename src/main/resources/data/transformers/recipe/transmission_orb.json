@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["C", "F", "C"],
+  "key": { "C": { "item": "transformers:energon_coil" }, "F": { "item": "transformers:focusing_crystal" } },
+  "result": { "id": "transformers:transmission_orb", "count": 5 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EOE", "PRP", "S2S"],
+  "key": { "R": { "item": "transformers:energy_relay" }, "O": { "item": "transformers:transmission_orb" }, "S": { "item": "transformers:superconductor" }, "2": { "item": "transformers:improved_circuit" }, "E": { "item": "transformers:energon_dust" }, "P": { "item": "transformers:iron_pole" } },
+  "result": { "id": "transformers:energon_transmitter", "count": 1 }
+}

@@ -1,0 +1,16 @@
+{
+    "key":  {
+                "G":  {
+                          "item":  "transformers:stained_glass_pale_brown"
+                      }
+            },
+    "pattern":  [
+                    "GGG",
+                    "GGG"
+                ],
+    "result":  {
+                   "id":  "transformers:stained_glass_pane_pale_brown",
+                   "count":  16
+               },
+    "type":  "minecraft:crafting_shaped"
+}

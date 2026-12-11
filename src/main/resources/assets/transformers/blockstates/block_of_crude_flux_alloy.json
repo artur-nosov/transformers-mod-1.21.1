@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "transformers:block/block_of_crude_flux_alloy" }
+  }
+}

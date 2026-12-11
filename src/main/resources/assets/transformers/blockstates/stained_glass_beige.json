@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "transformers:block/stained_glass_beige"
+                          }
+                 }
+}

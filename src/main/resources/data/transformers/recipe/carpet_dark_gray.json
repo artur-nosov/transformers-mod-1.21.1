@@ -1,0 +1,15 @@
+{
+    "key":  {
+                "W":  {
+                          "item":  "transformers:wool_dark_gray"
+                      }
+            },
+    "pattern":  [
+                    "WW"
+                ],
+    "result":  {
+                   "id":  "transformers:carpet_dark_gray",
+                   "count":  3
+               },
+    "type":  "minecraft:crafting_shaped"
+}

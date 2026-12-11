@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "core=true":  {
+                                       "model":  "transformers:block/cosmic_rust_core"
+                                   },
+                     "core=false":  {
+                                        "model":  "transformers:block/cosmic_rust"
+                                    }
+                 }
+}

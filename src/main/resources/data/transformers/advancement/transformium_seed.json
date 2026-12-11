@@ -1,0 +1,35 @@
+{
+    "display":  {
+                    "icon":  {
+                                 "id":  "transformers:transformium_seed"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.transformers.transformium_seed.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.transformers.transformium_seed.desc"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "parent":  "transformers:alloy_crucible",
+    "criteria":  {
+                     "got_seed":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "transformers:transformium_seed"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "requirements":  [
+                         [
+                             "got_seed"
+                         ]
+                     ]
+}

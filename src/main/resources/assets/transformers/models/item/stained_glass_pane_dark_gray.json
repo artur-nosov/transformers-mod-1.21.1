@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "transformers:block/stained_glass_dark_gray"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "transformers:block/energon_fluid_tank"
+                          }
+                 }
+}

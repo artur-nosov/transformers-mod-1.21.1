@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" W ", "W W", " W "],
+  "key": { "W": { "item": "transformers:crude_alloy_wire" } },
+  "result": { "id": "transformers:energon_coil", "count": 3 }
+}

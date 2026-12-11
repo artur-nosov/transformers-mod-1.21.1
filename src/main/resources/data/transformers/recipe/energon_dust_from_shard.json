@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "transformers:energon_crystal_shard" }],
+  "result": { "id": "transformers:energon_dust", "count": 2 }
+}

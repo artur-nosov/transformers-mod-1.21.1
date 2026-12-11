@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "transformers:block_of_energon_alloy" }],
+  "result": { "id": "transformers:energon_alloy", "count": 9 }
+}

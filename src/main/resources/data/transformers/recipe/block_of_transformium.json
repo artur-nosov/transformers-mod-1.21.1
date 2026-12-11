@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["###", "###", "###"],
+  "key": { "#": { "item": "transformers:transformium_fragment" } },
+  "result": { "id": "transformers:block_of_transformium", "count": 1 }
+}

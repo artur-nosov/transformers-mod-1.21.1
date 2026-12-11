@@ -1,0 +1,5 @@
+{
+  "multipart": [
+    { "apply": { "model": "transformers:block/energy_column" } }
+  ]
+}

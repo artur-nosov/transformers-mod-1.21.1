@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" C ", " W ", "C C"],
+  "key": { "W": { "tag": "minecraft:planks" }, "C": { "item": "transformers:crude_flux_alloy" } },
+  "result": { "id": "transformers:crude_alloy_wire", "count": 3 }
+}

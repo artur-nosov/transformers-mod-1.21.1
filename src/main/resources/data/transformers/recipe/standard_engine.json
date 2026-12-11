@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PRP", "BIB"],
+  "key": { "B": { "item": "minecraft:iron_block" }, "R": { "item": "minecraft:redstone" }, "P": { "item": "minecraft:piston" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:standard_engine", "count": 1 }
+}

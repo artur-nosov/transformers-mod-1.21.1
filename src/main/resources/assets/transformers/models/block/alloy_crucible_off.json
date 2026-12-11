@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "transformers:block/alloy_crucible_bottom",
+    "front": "transformers:block/alloy_crucible_front_off",
+    "side": "transformers:block/alloy_crucible_side",
+    "top": "transformers:block/alloy_crucible_top_off"
+  }
+}

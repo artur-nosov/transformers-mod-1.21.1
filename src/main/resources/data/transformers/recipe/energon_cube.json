@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SSS", "SSS", "SSS"],
+  "key": { "S": { "item": "transformers:energon_crystal_shard" } },
+  "result": { "id": "transformers:energon_cube", "count": 1 }
+}

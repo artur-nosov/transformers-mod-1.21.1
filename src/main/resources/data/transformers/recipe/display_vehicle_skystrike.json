@@ -1,0 +1,21 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        {
+                            "item":  "transformers:skystrike_head"
+                        },
+                        {
+                            "item":  "transformers:skystrike_torso"
+                        },
+                        {
+                            "item":  "transformers:skystrike_legs"
+                        },
+                        {
+                            "item":  "transformers:skystrike_feet"
+                        }
+                    ],
+    "result":  {
+                   "id":  "transformers:display_vehicle_skystrike",
+                   "count":  1
+               }
+}

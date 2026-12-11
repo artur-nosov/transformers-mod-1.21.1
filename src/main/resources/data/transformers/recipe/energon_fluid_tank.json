@@ -1,0 +1,23 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "ILI",
+                    "G G",
+                    "ILI"
+                ],
+    "key":  {
+                "G":  {
+                          "item":  "minecraft:glass"
+                      },
+                "L":  {
+                          "item":  "transformers:canister_lid"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "result":  {
+                   "id":  "transformers:energon_fluid_tank",
+                   "count":  1
+               }
+}

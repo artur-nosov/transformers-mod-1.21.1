@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["III", " JR", "III"],
+  "key": { "J": { "item": "minecraft:iron_bars" }, "I": { "item": "minecraft:iron_ingot" }, "R": { "item": "minecraft:redstone" } },
+  "result": { "id": "transformers:small_thruster", "count": 1 }
+}

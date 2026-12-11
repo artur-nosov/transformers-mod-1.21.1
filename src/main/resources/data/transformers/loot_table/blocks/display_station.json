@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "transformers:display_station",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "transformers:display_station",
+              "properties": { "part": "0" }
+            }
+          ]
+        }
+      ],
+      "conditions": [{ "condition": "minecraft:survives_explosion" }]
+    }
+  ]
+}

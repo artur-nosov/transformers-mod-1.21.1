@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["LCL", "EPE", "IBI"],
+  "key": { "B": { "item": "minecraft:iron_block" }, "I": { "item": "minecraft:iron_ingot" }, "C": { "item": "transformers:energy_converter" }, "E": { "item": "transformers:energon_alloy" }, "P": { "item": "transformers:lcd_panel" }, "L": { "item": "transformers:canister_lid" } },
+  "result": { "id": "transformers:energy_column", "count": 1 }
+}

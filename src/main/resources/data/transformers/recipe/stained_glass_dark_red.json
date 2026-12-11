@@ -1,0 +1,20 @@
+{
+    "key":  {
+                "D":  {
+                          "item":  "transformers:dark_red_dye"
+                      },
+                "G":  {
+                          "item":  "minecraft:glass"
+                      }
+            },
+    "pattern":  [
+                    "GGG",
+                    "GDG",
+                    "GGG"
+                ],
+    "result":  {
+                   "id":  "transformers:stained_glass_dark_red",
+                   "count":  8
+               },
+    "type":  "minecraft:crafting_shaped"
+}

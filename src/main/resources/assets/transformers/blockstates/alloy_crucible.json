@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,powered=false,active=false": { "model": "transformers:block/alloy_crucible_off", "y": 0 },
+    "facing=north,powered=false,active=true": { "model": "transformers:block/alloy_crucible_active", "y": 0 },
+    "facing=north,powered=true,active=false": { "model": "transformers:block/alloy_crucible_powered", "y": 0 },
+    "facing=north,powered=true,active=true": { "model": "transformers:block/alloy_crucible_active_powered", "y": 0 },
+    "facing=south,powered=false,active=false": { "model": "transformers:block/alloy_crucible_off", "y": 180 },
+    "facing=south,powered=false,active=true": { "model": "transformers:block/alloy_crucible_active", "y": 180 },
+    "facing=south,powered=true,active=false": { "model": "transformers:block/alloy_crucible_powered", "y": 180 },
+    "facing=south,powered=true,active=true": { "model": "transformers:block/alloy_crucible_active_powered", "y": 180 },
+    "facing=west,powered=false,active=false": { "model": "transformers:block/alloy_crucible_off", "y": 270 },
+    "facing=west,powered=false,active=true": { "model": "transformers:block/alloy_crucible_active", "y": 270 },
+    "facing=west,powered=true,active=false": { "model": "transformers:block/alloy_crucible_powered", "y": 270 },
+    "facing=west,powered=true,active=true": { "model": "transformers:block/alloy_crucible_active_powered", "y": 270 },
+    "facing=east,powered=false,active=false": { "model": "transformers:block/alloy_crucible_off", "y": 90 },
+    "facing=east,powered=false,active=true": { "model": "transformers:block/alloy_crucible_active", "y": 90 },
+    "facing=east,powered=true,active=false": { "model": "transformers:block/alloy_crucible_powered", "y": 90 },
+    "facing=east,powered=true,active=true": { "model": "transformers:block/alloy_crucible_active_powered", "y": 90 }
+  }
+}

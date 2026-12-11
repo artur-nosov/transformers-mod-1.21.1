@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "transformers:block/transformium_stone",
+    "base": "transformers:block/transformium_stone",
+    "pillar": "transformers:block/ground_bridge_frame"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 2, 14],
+      "faces": {
+        "north": { "texture": "#base" },
+        "east":  { "texture": "#base" },
+        "south": { "texture": "#base" },
+        "west":  { "texture": "#base" },
+        "up":    { "texture": "#base" },
+        "down":  { "texture": "#base", "cullface": "down" }
+      }
+    },
+    {
+      "from": [5, 2, 5],
+      "to": [11, 7, 11],
+      "faces": {
+        "north": { "texture": "#pillar" },
+        "east":  { "texture": "#pillar" },
+        "south": { "texture": "#pillar" },
+        "west":  { "texture": "#pillar" }
+      }
+    },
+    {
+      "from": [4, 7, 4],
+      "to": [12, 9, 12],
+      "faces": {
+        "north": { "texture": "#base" },
+        "east":  { "texture": "#base" },
+        "south": { "texture": "#base" },
+        "west":  { "texture": "#base" },
+        "up":    { "texture": "#base" },
+        "down":  { "texture": "#base" }
+      }
+    }
+  ]
+}

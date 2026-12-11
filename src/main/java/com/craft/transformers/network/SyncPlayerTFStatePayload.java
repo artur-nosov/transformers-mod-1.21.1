@@ -1,0 +1,101 @@
+package com.craft.transformers.network;
+
+import com.craft.transformers.TransformersMod;
+import com.craft.transformers.cloudtrap.TFPlayerData;
+import com.craft.transformers.registry.ModAttachments;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+public record SyncPlayerTFStatePayload(
+        int entityId,
+        boolean vehicleMode,
+        int transformTicks,
+        boolean jetpacking,
+        boolean stealthForce,
+        float nitro,
+        int shotsLeft,
+        int shootCooldown
+) implements CustomPacketPayload {
+
+    public static final Type<SyncPlayerTFStatePayload> TYPE = new Type<>(
+            ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "sync_player_tf_state"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncPlayerTFStatePayload> STREAM_CODEC =
+            new StreamCodec<>() {
+                @Override
+                public SyncPlayerTFStatePayload decode(RegistryFriendlyByteBuf buf) {
+                    return new SyncPlayerTFStatePayload(
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            buf.readBoolean(),
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            buf.readBoolean(),
+                            buf.readBoolean(),
+                            buf.readFloat(),
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf)
+                    );
+                }
+
+                @Override
+                public void encode(RegistryFriendlyByteBuf buf, SyncPlayerTFStatePayload val) {
+                    ByteBufCodecs.VAR_INT.encode(buf, val.entityId());
+                    buf.writeBoolean(val.vehicleMode());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.transformTicks());
+                    buf.writeBoolean(val.jetpacking());
+                    buf.writeBoolean(val.stealthForce());
+                    buf.writeFloat(val.nitro());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.shotsLeft());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.shootCooldown());
+                }
+            };
+
+    public static SyncPlayerTFStatePayload from(int entityId, TFPlayerData data) {
+        return new SyncPlayerTFStatePayload(
+                entityId,
+                data.isVehicleMode(),
+                data.getTransformTicks(),
+                data.isJetpacking(),
+                data.isStealthForce(),
+                data.getNitro(),
+                data.getShotsLeft(),
+                data.getShootCooldown()
+        );
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    public static void handle(SyncPlayerTFStatePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            Player localPlayer = context.player();
+            if (localPlayer == null) return;
+            Level level = localPlayer.level();
+            Entity entity = level.getEntity(payload.entityId());
+            if (entity instanceof Player target) {
+                TFPlayerData data = target.getData(ModAttachments.PLAYER_DATA);
+                boolean modeChanged = data.isVehicleMode() != payload.vehicleMode();
+                data.setVehicleMode(payload.vehicleMode());
+                data.setStealthForce(payload.stealthForce());
+                if (target != localPlayer) {
+                    data.setTransformTicks(payload.transformTicks());
+                    data.setJetpacking(payload.jetpacking());
+                }
+                data.setNitro(payload.nitro());
+                data.setShotsLeft(payload.shotsLeft());
+                data.setShootCooldown(payload.shootCooldown());
+                if (modeChanged) {
+                    target.refreshDimensions();
+                }
+            }
+        });
+    }
+}

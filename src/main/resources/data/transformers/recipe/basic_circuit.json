@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["RRR", "CCR", "RWI"],
+  "key": { "C": { "item": "transformers:crude_flux_alloy" }, "W": { "item": "transformers:crude_alloy_wire" }, "R": { "item": "minecraft:redstone" }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "id": "transformers:basic_circuit", "count": 1 }
+}

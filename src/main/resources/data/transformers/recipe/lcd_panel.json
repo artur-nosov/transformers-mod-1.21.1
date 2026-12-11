@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["G1G", "P#P", "RWR"],
+  "key": { "R": { "item": "minecraft:redstone" }, "G": { "item": "minecraft:glowstone_dust" }, "#": { "item": "minecraft:glass_pane" }, "W": { "item": "transformers:crude_alloy_wire" }, "P": { "item": "transformers:iron_pole" }, "1": { "item": "transformers:basic_circuit" } },
+  "result": { "id": "transformers:lcd_panel", "count": 3 }
+}

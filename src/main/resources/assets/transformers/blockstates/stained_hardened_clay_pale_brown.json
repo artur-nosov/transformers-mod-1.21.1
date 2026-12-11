@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "transformers:block/stained_hardened_clay_pale_brown"
+                          }
+                 }
+}
