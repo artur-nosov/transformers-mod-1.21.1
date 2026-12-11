@@ -238,9 +238,9 @@ public final class ClientEvents {
                 }
             }
 
-            // Fire Vehicle Weapon hotkey (V)
+            // Fire Vehicle Weapon / Gestalt Turret hotkey (V)
             while (ModKeyMappings.FIRE_MISSILE.consumeClick()) {
-                if (hasFullSet && data.isFullyVehicle()) {
+                if (hasFullSet) {
                     PacketDistributor.sendToServer(new PlayerTransformPayload(PlayerTransformPayload.ACTION_FIRE_MISSILE, true));
                 }
             }

@@ -2,8 +2,13 @@ package com.craft.transformers.cloudtrap;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.common.util.INBTSerializable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class TFPlayerData implements INBTSerializable<CompoundTag> {
     public static final int MAX_TRANSFORM_TICKS = 20;
@@ -42,6 +47,8 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     private int gestaltTicks = 0;
     private int prevGestaltTicks = 0;
     private int gestaltSource = GESTALT_NONE;
+    private final List<CompoundTag> mergedMobs = new ArrayList<>();
+    private int clientMergedMobCount = 0;
 
     public float getTransformProgress(float partialTick) {
         return Mth.clamp(Mth.lerp(partialTick, prevTransformTicks, transformTicks) / (float) MAX_TRANSFORM_TICKS, 0.0F, 1.0F);
@@ -171,6 +178,26 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     public int getGestaltSource() { return gestaltSource; }
     public void setGestaltSource(int source) { this.gestaltSource = source; }
 
+    public void addMergedMob(CompoundTag mobTag) {
+        mergedMobs.add(mobTag.copy());
+        clientMergedMobCount = mergedMobs.size();
+    }
+
+    public List<CompoundTag> drainMergedMobs() {
+        List<CompoundTag> out = new ArrayList<>(mergedMobs);
+        mergedMobs.clear();
+        clientMergedMobCount = 0;
+        return out;
+    }
+
+    public int getMergedMobCount() {
+        return !mergedMobs.isEmpty() ? mergedMobs.size() : clientMergedMobCount;
+    }
+
+    public void setClientMergedMobCount(int count) {
+        this.clientMergedMobCount = Math.max(0, count);
+    }
+
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
@@ -187,6 +214,11 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         tag.putBoolean("GestaltMode", gestaltMode);
         tag.putInt("GestaltTicks", gestaltTicks);
         tag.putInt("GestaltSource", gestaltSource);
+        ListTag mobList = new ListTag();
+        for (CompoundTag m : mergedMobs) {
+            mobList.add(m.copy());
+        }
+        tag.put("MergedMobs", mobList);
         return tag;
     }
 
@@ -209,5 +241,11 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         this.gestaltTicks = Mth.clamp(tag.getInt("GestaltTicks"), 0, MAX_GESTALT_TICKS);
         this.prevGestaltTicks = this.gestaltTicks;
         this.gestaltSource = this.gestaltTicks > 0 ? tag.getInt("GestaltSource") : GESTALT_NONE;
+        this.mergedMobs.clear();
+        ListTag mobList = tag.getList("MergedMobs", Tag.TAG_COMPOUND);
+        for (int i = 0; i < mobList.size(); i++) {
+            this.mergedMobs.add(mobList.getCompound(i).copy());
+        }
+        this.clientMergedMobCount = this.mergedMobs.size();
     }
 }

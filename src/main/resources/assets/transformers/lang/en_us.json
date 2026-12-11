@@ -391,5 +391,11 @@
   "message.transformers.gestalt.need_item": "Carry a Gestalt Core or Enigma of Combination!",
   "message.transformers.gestalt.no_space": "Not enough open headroom (needs 8 blocks clearance)!",
   "message.transformers.gestalt.need_energy": "Need at least 100 EmB in Power Canisters or stand near an Energy Column!",
-  "message.transformers.gestalt.out_of_energy": "Energon depleted — Gestalt disengaging!"
+  "message.transformers.gestalt.out_of_energy": "Energon depleted — Gestalt disengaging!",
+  "message.transformers.gestalt.merging": "Enigma of Combination: merging %s Transformer(s)...",
+  "message.transformers.gestalt.combined_mobs": "OMEGA PRIMUS COMBINED (%s Transformers merged)!",
+  "message.transformers.gestalt.need_mobs_or_core": "Need nearby Transformers (within 24 blocks) or a Gestalt Core to combine!",
+  "message.transformers.gestalt.coop_joined": "Linked as Omega Primus turret gunner! (V to fire, Shift or X to eject)",
+  "message.transformers.gestalt.coop_left": "Ejected from Omega Primus",
+  "message.transformers.gestalt.coop_full": "Omega Primus already has 4 linked gunners!"
 }

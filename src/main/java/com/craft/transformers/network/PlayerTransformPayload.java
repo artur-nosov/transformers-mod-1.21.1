@@ -63,7 +63,11 @@ public record PlayerTransformPayload(int action, boolean flag) implements Custom
                     boolean active = payload.flag() && TransformerArmorItem.getFullSetType(player) != null;
                     data.setNitroBoosting(active);
                 }
-                case ACTION_FIRE_MISSILE -> CloudtrapController.tryFireJetMissile(player);
+                case ACTION_FIRE_MISSILE -> {
+                    if (!GestaltController.tryFireCoopTurret(player)) {
+                        CloudtrapController.tryFireJetMissile(player);
+                    }
+                }
                 case ACTION_TOGGLE_STEALTH -> CloudtrapController.toggleStealthForce(player);
                 case ACTION_USE_ULTIMATE -> CloudtrapController.tryUseUltimateAbility(player);
                 case ACTION_TOGGLE_GESTALT -> GestaltController.tryToggleGestalt(player);

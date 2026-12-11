@@ -28,7 +28,8 @@ public record SyncPlayerTFStatePayload(
         int overchargeSource,
         boolean gestaltMode,
         int gestaltTicks,
-        int gestaltSource
+        int gestaltSource,
+        int mergedMobCount
 ) implements CustomPacketPayload {
 
     public static final Type<SyncPlayerTFStatePayload> TYPE = new Type<>(
@@ -53,6 +54,7 @@ public record SyncPlayerTFStatePayload(
                             ByteBufCodecs.VAR_INT.decode(buf),
                             buf.readBoolean(),
                             ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf)
                     );
                 }
@@ -74,6 +76,7 @@ public record SyncPlayerTFStatePayload(
                     buf.writeBoolean(val.gestaltMode());
                     ByteBufCodecs.VAR_INT.encode(buf, val.gestaltTicks());
                     ByteBufCodecs.VAR_INT.encode(buf, val.gestaltSource());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.mergedMobCount());
                 }
             };
 
@@ -93,7 +96,8 @@ public record SyncPlayerTFStatePayload(
                 data.getOverchargeSource(),
                 data.isGestaltMode(),
                 data.getGestaltTicks(),
-                data.getGestaltSource()
+                data.getGestaltSource(),
+                data.getMergedMobCount()
         );
     }
 
@@ -125,6 +129,7 @@ public record SyncPlayerTFStatePayload(
                 data.setOvercharge(payload.overchargeTicks(), payload.overchargeSource());
                 data.setGestaltMode(payload.gestaltMode());
                 data.setGestaltSource(payload.gestaltSource());
+                data.setClientMergedMobCount(payload.mergedMobCount());
                 if (target != localPlayer || Math.abs(data.getGestaltTicks() - payload.gestaltTicks()) > 6) {
                     data.setGestaltTicks(payload.gestaltTicks());
                 }

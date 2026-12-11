@@ -391,5 +391,11 @@
   "message.transformers.gestalt.need_item": "Майте при собі Ядро Гештальта або Загадку Комбінації!",
   "message.transformers.gestalt.no_space": "Замало вільного простору зверху (потрібно 8 блоків висоти)!",
   "message.transformers.gestalt.need_energy": "Потрібно мінімум 100 EmB у каністрах або Енерго-колона поруч!",
-  "message.transformers.gestalt.out_of_energy": "Енергон вичерпано — Гештальт роз'єднується!"
+  "message.transformers.gestalt.out_of_energy": "Енергон вичерпано — Гештальт роз'єднується!",
+  "message.transformers.gestalt.merging": "Загадка Комбінації: злиття %s трансформер(ів)...",
+  "message.transformers.gestalt.combined_mobs": "OMEGA PRIMUS АКТИВОВАНО (злито трансформерів: %s)!",
+  "message.transformers.gestalt.need_mobs_or_core": "Потрібні трансформери поруч (до 24 блоків) або Ядро Гештальта!",
+  "message.transformers.gestalt.coop_joined": "Ви підключились як стрілець Omega Primus! (V — вогонь, Shift або X — вийти)",
+  "message.transformers.gestalt.coop_left": "Ви від'єднались від Omega Primus",
+  "message.transformers.gestalt.coop_full": "На Omega Primus вже зайняті всі 4 місця стрільців!"
 }
