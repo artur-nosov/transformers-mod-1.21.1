@@ -144,6 +144,7 @@ public final class ClientEvents {
             event.register(ModKeyMappings.TRANSFORM);
             event.register(ModKeyMappings.FIRE_MISSILE);
             event.register(ModKeyMappings.STEALTH_FORCE);
+            event.register(ModKeyMappings.ULTIMATE_ABILITY);
         }
 
         @SubscribeEvent
@@ -245,6 +246,13 @@ public final class ClientEvents {
             while (ModKeyMappings.STEALTH_FORCE.consumeClick()) {
                 if (hasFullSet && tfType.hasStealthForce() && data.isFullyVehicle()) {
                     PacketDistributor.sendToServer(new PlayerTransformPayload(PlayerTransformPayload.ACTION_TOGGLE_STEALTH, true));
+                }
+            }
+
+            // Suit Ultimate Ability hotkey (R)
+            while (ModKeyMappings.ULTIMATE_ABILITY.consumeClick()) {
+                if (hasFullSet && data.getAbilityCooldown() <= 0) {
+                    PacketDistributor.sendToServer(new PlayerTransformPayload(PlayerTransformPayload.ACTION_USE_ULTIMATE, true));
                 }
             }
 

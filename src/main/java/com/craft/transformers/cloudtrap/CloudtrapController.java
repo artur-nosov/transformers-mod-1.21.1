@@ -5,23 +5,34 @@ import com.craft.transformers.registry.ModAttachments;
 import com.craft.transformers.registry.ModDataComponents;
 import com.craft.transformers.registry.ModItems;
 import com.craft.transformers.registry.ModSounds;
+import com.craft.transformers.transformer.BassChargeEntity;
 import com.craft.transformers.transformer.EnergonLaserEntity;
 import com.craft.transformers.transformer.TankShellEntity;
 import com.craft.transformers.transformer.TransformerArmorItem;
 import com.craft.transformers.transformer.TransformerType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
@@ -322,6 +333,141 @@ public final class CloudtrapController {
                 SoundSource.PLAYERS,
                 1.0F,
                 1.0F
+        );
+        syncIfServer(player, data);
+    }
+
+    public static void tryUseUltimateAbility(ServerPlayer player) {
+        TransformerType type = TransformerArmorItem.getFullSetType(player);
+        if (type == null || !(player.level() instanceof ServerLevel level)) return;
+        TFPlayerData data = player.getData(ModAttachments.PLAYER_DATA);
+        if (data.getAbilityCooldown() > 0) return;
+
+        int cooldown = player.getAbilities().instabuild ? 40 : switch (type) {
+            case SKYSTRIKE -> 200;
+            case CLOUDTRAP, SUBWOOFER -> 240;
+            case PURGE, VURP -> 280;
+            case WARDEN -> 360;
+        };
+
+        Vec3 look = player.getLookAngle().normalize();
+        switch (type) {
+            case CLOUDTRAP -> {
+                data.setNitro(1.0F);
+                player.setDeltaMovement(look.scale(1.85).add(0.0, 0.35, 0.0));
+                player.hurtMarked = true;
+                for (float yawOff : new float[]{-12.0F, 0.0F, 12.0F}) {
+                    MissileEntity missile = new MissileEntity(level, player);
+                    missile.setPos(player.getX() + look.x * 1.4, player.getEyeY() - 0.1 + look.y * 1.4, player.getZ() + look.z * 1.4);
+                    missile.shootFromRotation(player, player.getXRot(), player.getYRot() + yawOff, 0.0F, 3.6F, 0.4F);
+                    level.addFreshEntity(missile);
+                }
+                level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.8, player.getZ(), 28, 0.6, 0.5, 0.6, 0.12);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TANK_FIRE.get(), SoundSource.PLAYERS, 1.15F, 1.15F);
+            }
+            case SKYSTRIKE -> {
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 140, 2, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 140, 2, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 140, 0, false, false, true));
+                player.setDeltaMovement(look.scale(1.25).add(0.0, 0.85, 0.0));
+                player.hurtMarked = true;
+                for (float yawOff : new float[]{-10.0F, -5.0F, 0.0F, 5.0F, 10.0F}) {
+                    EnergonLaserEntity bolt = new EnergonLaserEntity(level, player, 10.0F, 0x00C8FF, true);
+                    bolt.setPos(player.getX() + look.x * 1.1, player.getEyeY() - 0.1 + look.y * 1.1, player.getZ() + look.z * 1.1);
+                    bolt.shootFromRotation(player, player.getXRot(), player.getYRot() + yawOff, 0.0F, 3.8F, 0.2F);
+                    level.addFreshEntity(bolt);
+                }
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 32, 0.7, 0.7, 0.7, 0.18);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.1F, 1.35F);
+            }
+            case PURGE -> {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 2, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 140, 1, false, false, true));
+                AABB aoe = player.getBoundingBox().inflate(7.0, 3.5, 7.0);
+                for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, aoe)) {
+                    if (target == player) continue;
+                    target.hurt(player.damageSources().playerAttack(player), 12.0F);
+                    Vec3 away = target.position().subtract(player.position());
+                    Vec3 kb = away.lengthSqr() > 0.01 ? away.normalize().scale(1.5).add(0.0, 0.6, 0.0) : new Vec3(0, 0.7, 0);
+                    target.push(kb.x, kb.y, kb.z);
+                    target.hurtMarked = true;
+                }
+                level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.5, player.getZ(), 8, 2.2, 0.5, 2.2, 0.05);
+                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, player.getX(), player.getY() + 0.3, player.getZ(), 28, 2.8, 0.3, 2.8, 0.05);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0F, 0.85F);
+            }
+            case SUBWOOFER -> {
+                for (int i = 0; i < 8; i++) {
+                    float yaw = i * 45.0F;
+                    BassChargeEntity wave = new BassChargeEntity(level, player);
+                    wave.setPos(player.getX(), player.getEyeY() - 0.25, player.getZ());
+                    wave.shootFromRotation(player, 0.0F, yaw, 0.0F, 1.8F, 0.0F);
+                    level.addFreshEntity(wave);
+                }
+                AABB aoe = player.getBoundingBox().inflate(8.5, 4.0, 8.5);
+                for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, aoe)) {
+                    if (target == player) continue;
+                    target.hurt(player.damageSources().sonicBoom(player), 9.0F);
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+                    Vec3 away = target.position().subtract(player.position());
+                    Vec3 kb = away.lengthSqr() > 0.01 ? away.normalize().scale(1.8).add(0.0, 0.5, 0.0) : new Vec3(0, 0.6, 0);
+                    target.push(kb.x, kb.y, kb.z);
+                    target.hurtMarked = true;
+                }
+                level.sendParticles(ParticleTypes.SONIC_BOOM, player.getX(), player.getY() + 1.0, player.getZ(), 4, 1.5, 0.5, 1.5, 0.0);
+                level.sendParticles(ParticleTypes.NOTE, player.getX(), player.getY() + 1.1, player.getZ(), 24, 2.5, 0.8, 2.5, 0.2);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.1F, 1.15F);
+            }
+            case VURP -> {
+                player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 140, 0, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 140, 2, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 160, 0, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 1, false, false, true));
+                player.setDeltaMovement(look.scale(1.3).add(0.0, 0.22, 0.0));
+                player.hurtMarked = true;
+                for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(24.0))) {
+                    if (mob.getTarget() == player) {
+                        mob.setTarget(null);
+                    }
+                }
+                level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.5, 0.7, 0.5, 0.1);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9F, 1.35F);
+            }
+            case WARDEN -> {
+                Vec3 eye = player.getEyePosition();
+                Vec3 end = eye.add(look.scale(36.0));
+                HitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+                Vec3 strike = hit.getType() == HitResult.Type.MISS ? eye.add(look.scale(24.0)) : hit.getLocation();
+
+                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+                if (bolt != null) {
+                    bolt.moveTo(strike.x, strike.y, strike.z);
+                    bolt.setVisualOnly(true);
+                    level.addFreshEntity(bolt);
+                }
+                for (double h = 0.0; h <= 24.0; h += 1.2) {
+                    level.sendParticles(ParticleTypes.DRAGON_BREATH, strike.x, strike.y + h, strike.z, 3, 0.35, 0.2, 0.35, 0.02);
+                    level.sendParticles(ParticleTypes.END_ROD, strike.x, strike.y + h, strike.z, 2, 0.25, 0.2, 0.25, 0.01);
+                }
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, strike.x, strike.y + 0.8, strike.z, 40, 2.0, 0.6, 2.0, 0.2);
+
+                AABB impactBox = new AABB(strike.x - 5.5, strike.y - 3.5, strike.z - 5.5, strike.x + 5.5, strike.y + 4.5, strike.z + 5.5);
+                for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, impactBox)) {
+                    if (target == player) continue;
+                    target.hurt(player.damageSources().indirectMagic(player, player), 22.0F);
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
+                }
+                level.playSound(null, strike.x, strike.y, strike.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.4F, 0.9F);
+            }
+        }
+
+        data.setAbilityCooldown(cooldown);
+        data.setAbilityMaxCooldown(cooldown);
+        player.displayClientMessage(
+                Component.translatable("message.transformers.ultimate." + type.getId()).withStyle(ChatFormatting.AQUA),
+                true
         );
         syncIfServer(player, data);
     }

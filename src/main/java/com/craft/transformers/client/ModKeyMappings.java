@@ -32,5 +32,13 @@ public final class ModKeyMappings {
             CATEGORY
     );
 
+    public static final KeyMapping ULTIMATE_ABILITY = new KeyMapping(
+            "key.transformers.ultimate",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            CATEGORY
+    );
+
     private ModKeyMappings() {}
 }

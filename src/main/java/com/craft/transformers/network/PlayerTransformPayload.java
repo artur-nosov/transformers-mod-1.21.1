@@ -20,6 +20,7 @@ public record PlayerTransformPayload(int action, boolean flag) implements Custom
     public static final int ACTION_SET_NITRO = 2;
     public static final int ACTION_FIRE_MISSILE = 3;
     public static final int ACTION_TOGGLE_STEALTH = 4;
+    public static final int ACTION_USE_ULTIMATE = 5;
 
     public static final Type<PlayerTransformPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "player_transform"));
@@ -62,6 +63,7 @@ public record PlayerTransformPayload(int action, boolean flag) implements Custom
                 }
                 case ACTION_FIRE_MISSILE -> CloudtrapController.tryFireJetMissile(player);
                 case ACTION_TOGGLE_STEALTH -> CloudtrapController.toggleStealthForce(player);
+                case ACTION_USE_ULTIMATE -> CloudtrapController.tryUseUltimateAbility(player);
             }
         });
     }

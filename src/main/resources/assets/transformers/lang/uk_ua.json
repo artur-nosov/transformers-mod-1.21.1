@@ -341,5 +341,20 @@
   "block.transformers.carpet_pale_brown": "Блідо-коричневий килим",
   "block.transformers.stained_hardened_clay_pale_brown": "Блідо-коричнева теракота",
   "block.transformers.stained_glass_pale_brown": "Блідо-коричневе скло",
-  "block.transformers.stained_glass_pane_pale_brown": "Блідо-коричнева скляна панель"
+  "block.transformers.stained_glass_pane_pale_brown": "Блідо-коричнева скляна панель",
+
+  "key.transformers.ultimate": "Ультимативна навичка костюма",
+  "hud.transformers.ready": "ГОТОВО",
+  "ability.transformers.cloudtrap": "Форсажний залп",
+  "ability.transformers.skystrike": "Повітряний імпульс",
+  "ability.transformers.purge": "Сейсмічний щит",
+  "ability.transformers.subwoofer": "Хвиля 360°",
+  "ability.transformers.vurp": "Оптичний камуфляж",
+  "ability.transformers.warden": "Орбітальний удар",
+  "message.transformers.ultimate.cloudtrap": "Активовано Форсажний залп!",
+  "message.transformers.ultimate.skystrike": "Активовано Повітряний імпульс!",
+  "message.transformers.ultimate.purge": "Активовано Сейсмічний щит!",
+  "message.transformers.ultimate.subwoofer": "Активовано Ударну хвилю 360°!",
+  "message.transformers.ultimate.vurp": "Увімкнено Оптичний камуфляж!",
+  "message.transformers.ultimate.warden": "Запущено Орбітальний удар!"
 }

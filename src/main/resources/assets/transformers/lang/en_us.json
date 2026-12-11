@@ -341,5 +341,20 @@
   "block.transformers.carpet_pale_brown": "Pale Brown Carpet",
   "block.transformers.stained_hardened_clay_pale_brown": "Pale Brown Terracotta",
   "block.transformers.stained_glass_pale_brown": "Pale Brown Stained Glass",
-  "block.transformers.stained_glass_pane_pale_brown": "Pale Brown Stained Glass Pane"
+  "block.transformers.stained_glass_pane_pale_brown": "Pale Brown Stained Glass Pane",
+
+  "key.transformers.ultimate": "Suit Ultimate Ability",
+  "hud.transformers.ready": "READY",
+  "ability.transformers.cloudtrap": "Afterburner Barrage",
+  "ability.transformers.skystrike": "Aerial Overdrive",
+  "ability.transformers.purge": "Seismic Fortress",
+  "ability.transformers.subwoofer": "360 Bass Pulse",
+  "ability.transformers.vurp": "Optical Cloak",
+  "ability.transformers.warden": "Orbital Strike",
+  "message.transformers.ultimate.cloudtrap": "Afterburner Barrage activated!",
+  "message.transformers.ultimate.skystrike": "Aerial Overdrive activated!",
+  "message.transformers.ultimate.purge": "Seismic Fortress activated!",
+  "message.transformers.ultimate.subwoofer": "360 Bass Pulse activated!",
+  "message.transformers.ultimate.vurp": "Optical Cloak engaged!",
+  "message.transformers.ultimate.warden": "Orbital Energon Strike!"
 }

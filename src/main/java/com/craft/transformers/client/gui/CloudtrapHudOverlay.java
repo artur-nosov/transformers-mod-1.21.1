@@ -117,5 +117,33 @@ public final class CloudtrapHudOverlay implements LayeredDraw.Layer {
             g.renderOutline(6, 6, 112, 14, 0xAAFF8822);
             g.drawString(font, "JETPACK ACTIVE", 14, 9, 0xFFCC44, true);
         }
+
+        // Bottom-left Ultimate Ability status & cooldown bar [R]
+        int ax = 6;
+        int ay = g.guiHeight() - 24;
+        int aw = 148;
+        int ah = 18;
+        int abCd = data.getAbilityCooldown();
+        int abMax = Math.max(1, data.getAbilityMaxCooldown());
+        boolean ready = abCd <= 0;
+        g.fill(ax, ay, ax + aw, ay + ah, 0x880D1218);
+        if (ready) {
+            g.fill(ax + 1, ay + 1, ax + aw - 1, ay + ah - 1, 0x4400E5FF);
+        } else {
+            float ratio = Math.clamp(1.0F - (float) abCd / abMax, 0.0F, 1.0F);
+            int fillW = Math.round((aw - 2) * ratio);
+            if (fillW > 0) {
+                g.fill(ax + 1, ay + 1, ax + 1 + fillW, ay + ah - 1, 0x662FA8CC);
+            }
+        }
+        g.renderOutline(ax, ay, aw, ah, ready ? 0xFF5FEEEE : 0xFF3E4C5E);
+
+        String abName = Component.translatable("ability.transformers." + type.getId()).getString();
+        String statusStr = ready
+                ? Component.translatable("hud.transformers.ready").getString()
+                : String.format("%.1fs", abCd / 20.0F);
+        g.drawString(font, "[R] " + abName, ax + 5, ay + 5, ready ? 0xFFFFFF : 0xB0C0D0, true);
+        int stW = font.width(statusStr);
+        g.drawString(font, statusStr, ax + aw - stW - 5, ay + 5, ready ? 0x5FEEEE : 0xFFAA44, true);
     }
 }

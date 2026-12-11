@@ -21,7 +21,9 @@ public record SyncPlayerTFStatePayload(
         boolean stealthForce,
         float nitro,
         int shotsLeft,
-        int shootCooldown
+        int shootCooldown,
+        int abilityCooldown,
+        int abilityMaxCooldown
 ) implements CustomPacketPayload {
 
     public static final Type<SyncPlayerTFStatePayload> TYPE = new Type<>(
@@ -39,6 +41,8 @@ public record SyncPlayerTFStatePayload(
                             buf.readBoolean(),
                             buf.readFloat(),
                             ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
+                            ByteBufCodecs.VAR_INT.decode(buf),
                             ByteBufCodecs.VAR_INT.decode(buf)
                     );
                 }
@@ -53,6 +57,8 @@ public record SyncPlayerTFStatePayload(
                     buf.writeFloat(val.nitro());
                     ByteBufCodecs.VAR_INT.encode(buf, val.shotsLeft());
                     ByteBufCodecs.VAR_INT.encode(buf, val.shootCooldown());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.abilityCooldown());
+                    ByteBufCodecs.VAR_INT.encode(buf, val.abilityMaxCooldown());
                 }
             };
 
@@ -65,7 +71,9 @@ public record SyncPlayerTFStatePayload(
                 data.isStealthForce(),
                 data.getNitro(),
                 data.getShotsLeft(),
-                data.getShootCooldown()
+                data.getShootCooldown(),
+                data.getAbilityCooldown(),
+                data.getAbilityMaxCooldown()
         );
     }
 
@@ -92,6 +100,8 @@ public record SyncPlayerTFStatePayload(
                 data.setNitro(payload.nitro());
                 data.setShotsLeft(payload.shotsLeft());
                 data.setShootCooldown(payload.shootCooldown());
+                data.setAbilityCooldown(payload.abilityCooldown());
+                data.setAbilityMaxCooldown(payload.abilityMaxCooldown());
                 if (modeChanged) {
                     target.refreshDimensions();
                 }

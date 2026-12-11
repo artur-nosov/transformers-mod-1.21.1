@@ -25,6 +25,8 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     private int shootCooldown = 0;
     private int shotsLeft = 4;
     private int groundBridgeCooldown = 0;
+    private int abilityCooldown = 0;
+    private int abilityMaxCooldown = 200;
 
     public float getTransformProgress(float partialTick) {
         return Mth.clamp(Mth.lerp(partialTick, prevTransformTicks, transformTicks) / (float) MAX_TRANSFORM_TICKS, 0.0F, 1.0F);
@@ -55,6 +57,10 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
 
         if (groundBridgeCooldown > 0) {
             groundBridgeCooldown--;
+        }
+
+        if (abilityCooldown > 0) {
+            abilityCooldown--;
         }
 
         if (shootCooldown > 0) {
@@ -100,6 +106,12 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
     public int getGroundBridgeCooldown() { return groundBridgeCooldown; }
     public void setGroundBridgeCooldown(int cd) { this.groundBridgeCooldown = Math.max(0, cd); }
 
+    public int getAbilityCooldown() { return abilityCooldown; }
+    public void setAbilityCooldown(int cd) { this.abilityCooldown = Math.max(0, cd); }
+
+    public int getAbilityMaxCooldown() { return abilityMaxCooldown; }
+    public void setAbilityMaxCooldown(int maxCd) { this.abilityMaxCooldown = Math.max(1, maxCd); }
+
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
@@ -109,6 +121,8 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         tag.putDouble("ForwardKmph", forwardKmph);
         tag.putInt("ShotsLeft", shotsLeft);
         tag.putBoolean("StealthForce", stealthForce);
+        tag.putInt("AbilityCooldown", abilityCooldown);
+        tag.putInt("AbilityMaxCooldown", abilityMaxCooldown);
         return tag;
     }
 
@@ -123,5 +137,7 @@ public class TFPlayerData implements INBTSerializable<CompoundTag> {
         this.prevForwardKmph = this.forwardKmph;
         this.shotsLeft = tag.contains("ShotsLeft") ? tag.getInt("ShotsLeft") : 4;
         this.stealthForce = tag.getBoolean("StealthForce");
+        this.abilityCooldown = tag.getInt("AbilityCooldown");
+        this.abilityMaxCooldown = tag.contains("AbilityMaxCooldown") ? Math.max(1, tag.getInt("AbilityMaxCooldown")) : 200;
     }
 }
