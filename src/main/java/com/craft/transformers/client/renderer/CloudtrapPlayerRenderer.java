@@ -4,6 +4,7 @@ import com.craft.transformers.TransformersMod;
 import com.craft.transformers.client.model.CloudtrapModel;
 import com.craft.transformers.client.model.FlamethrowerModel;
 import com.craft.transformers.client.model.ITransformerSuitModel;
+import com.craft.transformers.client.model.OmegaPrimusModel;
 import com.craft.transformers.client.model.PurgeModel;
 import com.craft.transformers.client.model.SkystrikeModel;
 import com.craft.transformers.client.model.SubwooferModel;
@@ -21,6 +22,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -40,9 +42,14 @@ import java.util.Map;
 public final class CloudtrapPlayerRenderer {
     private static final ResourceLocation FLAMETHROWER_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "textures/models/weapons/flame_thrower.png");
+    private static final ResourceLocation OMEGA_PRIMUS_TEX =
+            ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "textures/models/gestalt/omega_primus.png");
+    private static final ResourceLocation OMEGA_PRIMUS_LIGHTS_TEX =
+            ResourceLocation.fromNamespaceAndPath(TransformersMod.MOD_ID, "textures/models/gestalt/omega_primus_lights.png");
 
     private static final FlamethrowerModel FLAMETHROWER_MODEL = new FlamethrowerModel();
     private static final CloudtrapModel CLOUDTRAP_MODEL = new CloudtrapModel();
+    private static final OmegaPrimusModel OMEGA_PRIMUS_MODEL = new OmegaPrimusModel();
 
     public static final Map<TransformerType, ITransformerSuitModel> SUIT_MODELS = new EnumMap<>(TransformerType.class);
 
@@ -101,10 +108,29 @@ public final class CloudtrapPlayerRenderer {
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
         float entityScale = player.getScale();
         poseStack.scale(-entityScale, -entityScale, entityScale);
-        float liftY = type.isJet() ? progress * 0.55F : progress * 0.05F;
-        poseStack.translate(0.0F, -1.501F + liftY, 0.0F);
 
         int overlay = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(player.hurtTime > 0 || player.deathTime > 0));
+
+        float gestaltProgress = data.getGestaltProgress(partialTick);
+        if (data.getGestaltTicks() > 0 || data.isGestaltMode()) {
+            poseStack.translate(0.0F, -1.501F, 0.0F);
+            float attackAnim = player.getAttackAnim(partialTick);
+            VertexConsumer baseC = bufferSource.getBuffer(RenderType.entityCutoutNoCull(OMEGA_PRIMUS_TEX));
+            OMEGA_PRIMUS_MODEL.animateAndRender(
+                    poseStack, baseC, packedLight, overlay,
+                    gestaltProgress, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, player.isCrouching(), attackAnim
+            );
+            VertexConsumer lightC = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(OMEGA_PRIMUS_LIGHTS_TEX));
+            OMEGA_PRIMUS_MODEL.animateAndRender(
+                    poseStack, lightC, LightTexture.FULL_BRIGHT, overlay,
+                    gestaltProgress, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, player.isCrouching(), attackAnim
+            );
+            poseStack.popPose();
+            return;
+        }
+
+        float liftY = type.isJet() ? progress * 0.55F : progress * 0.05F;
+        poseStack.translate(0.0F, -1.501F + liftY, 0.0F);
         ITransformerSuitModel model = SUIT_MODELS.get(type);
         model.setStealthForce(data.isStealthForce());
 
