@@ -2,6 +2,7 @@ package com.craft.transformers;
 
 import com.craft.transformers.cloudtrap.CloudtrapController;
 import com.craft.transformers.energy.EnergyPortBlockEntity;
+import com.craft.transformers.meteor.ProtoformMeteorManager;
 import com.craft.transformers.network.ModNetwork;
 import com.craft.transformers.registry.ModArmorMaterials;
 import com.craft.transformers.registry.ModAttachments;
@@ -50,6 +51,7 @@ public class TransformersMod {
         modEventBus.addListener(TransformersMod::registerAttributes);
         modEventBus.addListener(TransformersMod::registerSpawnPlacements);
         NeoForge.EVENT_BUS.register(CloudtrapController.class);
+        NeoForge.EVENT_BUS.register(ProtoformMeteorManager.class);
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {

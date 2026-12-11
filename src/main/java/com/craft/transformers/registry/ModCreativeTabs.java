@@ -48,6 +48,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.DISPLAY_STATION.get());
                         output.accept(ModBlocks.DISPLAY_PEDESTAL.get());
                         output.accept(ModBlocks.TRANSFORMIUM_SEED.get());
+                        output.accept(ModItems.ORBITAL_BEACON.get());
                         output.accept(ModBlocks.COSMIC_RUST.get());
                         output.accept(ModItems.TRANSFORMIUM_DETECTOR.get());
                         output.accept(ModItems.COMPONENT_BASE.get());

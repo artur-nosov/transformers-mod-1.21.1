@@ -9,6 +9,7 @@ import com.craft.transformers.groundbridge.CoordinateStorageDriveItem;
 import com.craft.transformers.groundbridge.DataCoreItem;
 import com.craft.transformers.groundbridge.DataCoreType;
 import com.craft.transformers.groundbridge.GroundBridgeRemoteItem;
+import com.craft.transformers.meteor.OrbitalBeaconItem;
 import com.craft.transformers.transformer.BassBlasterItem;
 import com.craft.transformers.transformer.DisplayVehicleItem;
 import com.craft.transformers.transformer.PurgesKatanaItem;
@@ -134,6 +135,9 @@ public final class ModItems {
     // Workshop & Cyberforming Devices
     public static final DeferredItem<TransformiumDetectorItem> TRANSFORMIUM_DETECTOR = ITEMS.register("transformium_detector", () ->
             new TransformiumDetectorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<OrbitalBeaconItem> ORBITAL_BEACON = ITEMS.register("orbital_beacon", () ->
+            new OrbitalBeaconItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
     // Cloudtrap Transformer Armor, Weapon, and Ammo
     public static final DeferredItem<CloudtrapArmorItem> CLOUDTRAP_HEAD = ITEMS.register("cloudtrap_head", () ->

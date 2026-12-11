@@ -361,5 +361,14 @@
   "hud.transformers.overcharge": "OVERCHARGE",
   "hud.transformers.overcharge.column": "BASE COLUMN",
   "message.transformers.overcharge.on": "Energon Suit Overcharge Online!",
-  "message.transformers.overcharge.off": "Energon Suit Overcharge Offline"
+  "message.transformers.overcharge.off": "Energon Suit Overcharge Offline",
+  "item.transformers.orbital_beacon": "Cybertronian Orbital Beacon",
+  "entity.transformers.protoform_pod": "Cybertronian Protoform Pod",
+  "container.transformers.protoform_pod": "Protoform Supply Pod",
+  "tooltip.transformers.orbital_beacon": "Right-click under open sky to summon a Cybertronian Protoform Pod",
+  "message.transformers.beacon.need_sky": "Orbital Beacon requires a clear view of the sky!",
+  "message.transformers.beacon.locked": "Orbital lock confirmed [%s, %s, %s]! Protoform Pod inbound!",
+  "message.transformers.pod.incoming": "A Cybertronian Protoform Pod is streaking across the sky!",
+  "message.transformers.pod.landed": "Protoform Pod impacted at [%s, %s, %s]!",
+  "message.transformers.pod.landed_with_transformer": "Protoform Pod impacted at [%s, %s, %s] — a live Transformer emerged!"
 }

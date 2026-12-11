@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "TAT",
+    "ROR"
+  ],
+  "key": {
+    "E": {
+      "item": "transformers:energon_crystal_shard"
+    },
+    "T": {
+      "item": "transformers:transformium_alloy"
+    },
+    "A": {
+      "item": "transformers:advanced_circuit"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "transformers:transmission_orb"
+    }
+  },
+  "result": {
+    "id": "transformers:orbital_beacon",
+    "count": 1
+  }
+}

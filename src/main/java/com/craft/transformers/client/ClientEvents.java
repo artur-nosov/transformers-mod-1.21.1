@@ -18,6 +18,7 @@ import com.craft.transformers.client.renderer.FlamethrowerFireRenderer;
 import com.craft.transformers.client.renderer.GroundBridgeControlPanelRenderer;
 import com.craft.transformers.client.renderer.GroundBridgeTeleporterRenderer;
 import com.craft.transformers.client.renderer.MissileRenderer;
+import com.craft.transformers.client.renderer.ProtoformPodRenderer;
 import com.craft.transformers.client.renderer.TransformerProjectileRenderers;
 import com.craft.transformers.client.renderer.TransformerEntityRenderer;
 import com.craft.transformers.client.renderer.TransformersItemRenderer;
@@ -113,6 +114,7 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModEntities.ENERGON_LASER.get(), TransformerProjectileRenderers.EnergonLaserRenderer::new);
             event.registerEntityRenderer(ModEntities.TRANSFORMER.get(), TransformerEntityRenderer::new);
             event.registerEntityRenderer(ModEntities.BASS_CHARGE.get(), TransformerProjectileRenderers.BassChargeRenderer::new);
+            event.registerEntityRenderer(ModEntities.PROTOFORM_POD.get(), ProtoformPodRenderer::new);
         }
 
         @SubscribeEvent

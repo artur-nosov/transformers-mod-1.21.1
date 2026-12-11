@@ -3,6 +3,7 @@ package com.craft.transformers.registry;
 import com.craft.transformers.TransformersMod;
 import com.craft.transformers.cloudtrap.FlamethrowerFireEntity;
 import com.craft.transformers.cloudtrap.MissileEntity;
+import com.craft.transformers.meteor.ProtoformPodEntity;
 import com.craft.transformers.transformer.BassChargeEntity;
 import com.craft.transformers.transformer.EnergonLaserEntity;
 import com.craft.transformers.transformer.TankShellEntity;
@@ -74,6 +75,15 @@ public final class ModEntities {
                             .clientTrackingRange(8)
                             .updateInterval(2)
                             .build("bass_charge"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ProtoformPodEntity>> PROTOFORM_POD =
+            ENTITY_TYPES.register("protoform_pod", () ->
+                    EntityType.Builder.<ProtoformPodEntity>of(ProtoformPodEntity::new, MobCategory.MISC)
+                            .sized(1.1F, 1.4F)
+                            .clientTrackingRange(16)
+                            .updateInterval(1)
+                            .fireImmune()
+                            .build("protoform_pod"));
 
     private ModEntities() {}
 }

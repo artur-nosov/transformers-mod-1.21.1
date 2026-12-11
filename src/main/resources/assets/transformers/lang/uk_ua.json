@@ -361,5 +361,14 @@
   "hud.transformers.overcharge": "OVERCHARGE",
   "hud.transformers.overcharge.column": "Енерго-колона",
   "message.transformers.overcharge.on": "Енергоновий Overcharge костюма активовано!",
-  "message.transformers.overcharge.off": "Енергоновий Overcharge костюма вимкнено"
+  "message.transformers.overcharge.off": "Енергоновий Overcharge костюма вимкнено",
+  "item.transformers.orbital_beacon": "Кібертронський орбітальний маяк",
+  "entity.transformers.protoform_pod": "Кібертронська капсула-метеорит",
+  "container.transformers.protoform_pod": "Трофейна капсула Кібертрону",
+  "tooltip.transformers.orbital_beacon": "ПКМ під відкритим небом — викликати падіння Кібертронської капсули",
+  "message.transformers.beacon.need_sky": "Орбітальному маяку потрібне відкрите небо!",
+  "message.transformers.beacon.locked": "Координати зафіксовано [%s, %s, %s]! Капсула входить в атмосферу!",
+  "message.transformers.pod.incoming": "У небі помічено падіння Кібертронської капсули-метеорита!",
+  "message.transformers.pod.landed": "Кібертронська капсула впала в координатах [%s, %s, %s]!",
+  "message.transformers.pod.landed_with_transformer": "Кібертронська капсула впала в [%s, %s, %s] — усередині живий трансформер!"
 }
